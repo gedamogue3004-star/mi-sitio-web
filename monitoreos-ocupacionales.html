@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoreos Ocupacionales | Consultoría QHSEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --light: #ffffff;
+            --dark: #1a1a1a;
+            --text: #333333;
+            --text-light: #6c757d;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(69, 67, 148, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .service-hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/img/services/Monitoreos Ocupacionales.jpg');
+            opacity: 0.1;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb {
+            background: transparent;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb-item a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--secondary);
+        }
+
+        .breadcrumb-item.active {
+            color: var(--secondary);
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .service-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .service-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 100%;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            background-color: #ffffff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+            outline: none;
+        }
+
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary-color);
+        }
+
+        .modal-footer .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #ffffff;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(69, 67, 148, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+            width: 1.5em;
+            height: 1.5em;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        #submitSuccessMessage .text-success {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        #submitErrorMessage .text-danger {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* ===== ACCIONES/BOTONES ===== */
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--gq-secondary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: var(--gq-transition);
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.2);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--gq-secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.3);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(140, 192, 83, 0.25);
+        }
+
+        .gq-navbar__btn-pulse {
+            animation: gq-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes gq-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== MENÚ COLAPSABLE (MÓVIL) ===== */
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler {
+                display: block;
+            }
+
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--gq-nav-bg);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: var(--gq-nav-shadow);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            .gq-navbar__collapse.gq-show {
+                display: flex;
+            }
+
+            .gq-navbar__nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+
+            .gq-navbar__nav-link {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+
+            .gq-navbar__actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-left: 0;
+                padding-top: 1rem;
+                width: 100%;
+            }
+
+            .gq-navbar__btn-contact {
+                width: 100%;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .gq-navbar__logo-img {
+                height: 50px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .gq-navbar__logo-img {
+                height: 45px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .gq-navbar__btn-contact {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .gq-navbar__toggler-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Botón primario personalizado */
+.btn-primary-custom {
+    background-color: #8cc053 !important;
+    border-color: #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important; /* evita desajuste vertical */
+}
+
+.btn-primary-custom:hover {
+    background-color: #6a9c3f !important;
+    border-color: #6a9c3f !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 25px rgba(140, 192, 83, 0.3) !important;
+}
+
+/* Botón outline personalizado */
+.btn-outline-light-custom {
+    border: 2px solid #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+.btn-outline-light-custom:hover {
+    border-color: #6a9c3f !important;
+    background-color: #8cc053 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+        /* Stats Section */
+        .stats-section {
+            padding: 3rem 0;
+            background-color: var(--gray-100);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .plus {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            margin-left: 2px;
+            color: var(--primary);
+        }
+
+        .stat-number.percent::after {
+            content: "%";
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-left: 0.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-text {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Service Overview */
+        .service-overview {
+            padding: 4rem 0;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .overview-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            order: 2;
+        }
+
+        .overview-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .overview-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .overview-text {
+            order: 1;
+        }
+
+        .overview-text h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-text p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .highlight-text {
+            color: var(--secondary);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight-text::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(140, 192, 83, 0.3);
+            z-index: -1;
+        }
+
+        /* Services Grid */
+        .services-grid-section {
+            padding: 4rem 0;
+            background-color: var(--gray-100);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-card-img img {
+            transform: scale(1.1);
+        }
+
+        .service-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-card-text {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+
+        .service-card-link {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .service-card-link:hover {
+            color: var(--primary);
+            gap: 0.8rem;
+        }
+
+        /* Methodology Section */
+        .methodology-section {
+            padding: 4rem 0;
+            background: linear-gradient(to right, #f8f9fa 0%, white 100%);
+        }
+
+        .methodology-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .methodology-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .methodology-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .methodology-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            counter-reset: methodology-step;
+        }
+
+        .methodology-step {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .methodology-step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .methodology-step::before {
+            counter-increment: methodology-step;
+            content: counter(methodology-step);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .methodology-step-icon {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .methodology-step h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            min-height: 3rem;
+        }
+
+        .methodology-step p {
+            color: var(--text);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Equipment Section */
+        .equipment-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .equipment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .equipment-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .equipment-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .equipment-card {
+            background: var(--gray-100);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        .equipment-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .equipment-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .equipment-card p {
+            color: var(--text);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Compliance Section */
+        .compliance-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+        }
+
+        .compliance-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .compliance-content h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+        }
+
+        .compliance-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .compliance-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .compliance-list .icon {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .compliance-list .text {
+            flex-grow: 1;
+        }
+
+        .compliance-list h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #ffffff;
+        }
+
+        .compliance-list p {
+            opacity: 0.9;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .compliance-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .compliance-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 4rem 0;
+            background: linear-gradient(to bottom, #f0f8ff 0%, white 100%);
+        }
+
+        .benefits-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .benefits-image {
+            position: relative;
+            order: 2;
+        }
+
+        .benefits-image-main {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .benefits-image-main img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .benefits-image-badge {
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(140, 192, 83, 0.25);
+            font-weight: 700;
+            text-align: center;
+            width: 130px;
+        }
+
+        .benefits-image-badge .number {
+            font-size: 1.7rem;
+            line-height: 1;
+            display: block;
+        }
+
+        .benefits-image-badge .text {
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .benefits-content {
+            order: 1;
+        }
+
+        .benefits-content h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .benefits-list .icon {
+            background: rgba(140, 192, 83, 0.1);
+            color: var(--secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .benefits-list .text {
+            flex-grow: 1;
+        }
+
+        .benefits-list h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .benefits-list p {
+            color: var(--text);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #ffffff;
+        }
+
+        .cta-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            padding: 0 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive improvements */
+        @media (min-width: 576px) {
+            .service-hero {
+                padding: 7rem 0 5rem;
+            }
+            
+            .benefits-image-badge {
+                width: 140px;
+                padding: 1.2rem;
+            }
+            
+            .benefits-image-badge .number {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .service-hero {
+                padding: 8rem 0 5rem;
+            }
+            
+            .overview-content,
+            .benefits-container,
+            .compliance-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+            
+            .overview-image {
+                order: 2;
+            }
+            
+            .overview-text {
+                order: 1;
+            }
+            
+            .benefits-image {
+                order: 2;
+            }
+            
+            .benefits-content {
+                order: 1;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .benefits-image-badge {
+                bottom: -20px;
+                right: -20px;
+                width: 150px;
+                padding: 1.5rem;
+            }
+            
+            .benefits-image-badge .number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .methodology-steps {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .equipment-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-cta,
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-primary-custom,
+            .btn-outline-light-custom {
+                width: 100%;
+            }
+            
+            .benefits-image-badge {
+                position: relative;
+                bottom: 0;
+                right: 0;
+                margin: 1rem auto 0;
+                width: 120px;
+            }
+            
+            .benefits-list li,
+            .compliance-list li {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            
+            .benefits-list .icon,
+            .compliance-list .icon {
+                align-self: center;
+            }
+            
+            .methodology-step,
+            .equipment-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div class="container">
+            <div class="hero-content">
+                
+                <h1 class="service-title">Monitoreos Ocupacionales</h1>
+                <p class="service-subtitle">Evaluación especializada de agentes de riesgo en el ambiente laboral para proteger la salud de tus colaboradores y garantizar el cumplimiento de la normativa de seguridad y salud en el trabajo.</p>
+                
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn btn-primary-custom">Solicitar evaluación</a>
+                    <a href="#metodologia" class="btn btn-outline-light-custom">Ver metodología</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-container">
+
+      <div class="stat-item">
+        <div class="stat-number" data-target="4500">0</div>
+        <div class="stat-text">Monitoreos realizados</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number percent" data-target="98">0</div>
+        <div class="stat-text">Precisión en resultados</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number" data-target="13">0</div><span class="plus">+</span>
+        <div class="stat-text">Años de experiencia</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number percent" data-target="100">0</div>
+        <div class="stat-text">Cumplimiento normativo</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Service Overview -->
+    <section class="service-overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-image">
+                    <img src="assets/img/carousel/1-1-scaled.jpg" alt="Monitoreos ocupacionales especializados">
+                </div>
+                <div class="overview-text">
+                    <h2>Evaluación científica de riesgos laborales</h2>
+                    <p>Nuestro servicio de <span class="highlight-text">Monitoreos Ocupacionales</span> está diseñado para identificar, medir y evaluar los agentes de riesgo físico, químico, biológico y ergonómico presentes en los ambientes de trabajo, conforme a lo establecido en la Ley 29783 y su reglamento.</p>
+                    <p>Realizamos mediciones ambientales con equipos de última tecnología y personal especializado, garantizando resultados confiables que permiten implementar medidas de control efectivas para proteger la salud de los trabajadores.</p>
+                    <p>Contamos con <span class="highlight-text">laboratorio propio</span> y profesionales certificados, asegurando la trazabilidad de las mediciones y el cumplimiento de los protocolos establecidos por el Ministerio de Trabajo y Promoción del Empleo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+<section class="services-grid-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Tipos de Monitoreos Ocupacionales</h2>
+            <p>Evaluaciones especializadas para cada tipo de riesgo presente en el ambiente laboral</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Riesgo Físico -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/riesgosfisicos.jpg" alt="Monitoreos de riesgo físico">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Monitoreos de Riesgo Físico</h3>
+                    <p class="service-card-text">Evaluación de factores como ruido, vibraciones, iluminación, radiación y condiciones térmicas que afectan la salud laboral.</p>
+                </div>
+            </div>
+
+            <!-- Riesgo Químico -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/vista-lateral-de-un-medico-comprobando-formulario-medico.jpg" alt="Monitoreos de riesgo químico">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Monitoreos de Riesgo Químico</h3>
+                    <p class="service-card-text">Medición de exposición a vapores, gases, material particulado y sustancias químicas peligrosas en el ambiente laboral.</p>
+                </div>
+            </div>
+
+            <!-- Riesgo Biológico -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/riesgobiologico.jpg" alt="Monitoreos de riesgo biológico">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Monitoreos de Riesgo Biológico</h3>
+                    <p class="service-card-text">Identificación y evaluación de exposición a microorganismos, bacterias, virus y otros agentes biológicos en el entorno laboral.</p>
+                </div>
+            </div>
+
+            <!-- Riesgo Disergonómico -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/shutterstock_2036243615.jpg" alt="Monitoreos de riesgo disergonómico">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Monitoreos de Riesgo Disergonómico</h3>
+                    <p class="service-card-text">Análisis de posturas, movimientos repetitivos, levantamiento de cargas y factores que generan riesgos ergonómicos.</p>
+                </div>
+            </div>
+
+            <!-- Riesgo Psicosocial -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/mujeres-tiro-medio-trabajando-ju.jpg" alt="Monitoreos de riesgos psicosociales">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Monitoreos de Riesgos Psicosociales</h3>
+                    <p class="service-card-text">Evaluación de factores como estrés, carga laboral, clima organizacional y condiciones que afectan la salud mental.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Methodology Section -->
+    <section class="methodology-section" id="metodologia">
+        <div class="container">
+            <div class="methodology-header">
+                <h2>Nuestra Metodología de Monitoreo</h2>
+                <p>Proceso sistemático que garantiza resultados confiables y trazables</p>
+            </div>
+            
+            <div class="methodology-steps">
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Evaluación Inicial</h3>
+                    <p>Identificación de peligros, caracterización de puestos y diseño del plan de monitoreo.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Medición de Campo</h3>
+                    <p>Toma de muestras y mediciones con equipos calibrados y personal certificado.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Análisis Laboratorial</h3>
+                    <p>Procesamiento de muestras en laboratorio acreditado con métodos normalizados.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Interpretación de Resultados</h3>
+                    <p>Comparación con estándares legales y elaboración de informe técnico detallado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Equipment Section -->
+<section class="equipment-section">
+    <div class="container">
+        <div class="equipment-header">
+            <h2>Tecnología de Punta para Monitoreos</h2>
+            <p>Utilizamos equipos de última generación calibrados y certificados</p>
+        </div>
+        
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <h3>Dosímetros de Ruido</h3>
+                <p>Equipos clase 1 para medición precisa de exposición sonora personalizada.</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Bombas de Muestreo</h3>
+                <p>Equipos de flujo constante para captación de agentes químicos en aire.</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h3>Luxómetros y Radiómetros</h3>
+                <p>Instrumentos para medición de iluminación y diferentes tipos de radiación.</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <h3>Termómetros Globos</h3>
+                <p>Equipos WBGT para evaluación de estrés térmico por calor.</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <h3>Medios de Muestreo</h3>
+                <p>Tubos adsorbentes, filtros y otros medios para captación de contaminantes.</p>
+            </div>
+
+            <!-- Nuevo equipo agregado -->
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h3>Detectores de Gases</h3>
+                <p>Monitores portátiles para identificación de gases tóxicos, inflamables y deficiencia de oxígeno.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Compliance Section -->
+    <section class="compliance-section">
+        <div class="container">
+            <div class="compliance-container">
+                <div class="compliance-content">
+                    <h2>Cumplimiento Normativo</h2>
+                    <p>Nuestros monitoreos garantizan el cumplimiento de toda la normativa peruana en seguridad y salud en el trabajo:</p>
+                    
+                    <ul class="compliance-list">
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Ley 29783 - Ley de SST</h4>
+                                <p>Cumplimiento de obligaciones de monitoreo ambiental según artículos 21, 22 y 50.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="text">
+                                <h4>DS 005-2012-TR</h4>
+                                <p>Aplicación de protocolos de monitoreo establecidos en el reglamento de la Ley de SST.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Límites Máximos Permisibles</h4>
+                                <p>Evaluación conforme a LMP establecidos para agentes físicos, químicos y biológicos.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Normas Técnicas Peruanas</h4>
+                                <p>Aplicación de NTP y estándares internacionales reconocidos (NIOSH, OSHA, ACGIH).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="compliance-image">
+                    <img src="assets/img/services/ingenieros-de-cultivos-senalando-borradores.jpg" alt="Cumplimiento normativo en monitoreos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-container">
+                <div class="benefits-image">
+                    <div class="benefits-image-main">
+                        <img src="assets/img/services/monitoreosoucpacionales.jpg" alt="Beneficios de los monitoreos ocupacionales">
+                    </div>
+                    <div class="benefits-image-badge">
+                        <span class="number">+10,000</span>
+                        <span class="text">Trabajadores beneficiados</span>
+                    </div>
+
+                </div>
+                <div class="benefits-content">
+                    <h2>Beneficios de los Monitoreos Ocupacionales</h2>
+                    <ul class="benefits-list">
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Prevención de enfermedades</h4>
+                                <p>Detección temprana de riesgos que pueden causar enfermedades ocupacionales.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Cumplimiento legal</h4>
+                                <p>Evita sanciones y multas por incumplimiento de obligaciones de monitoreo.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Reducción de costos</h4>
+                                <p>Disminuye gastos por indemnizaciones, primas de seguros y ausentismo laboral.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Mejor clima laboral</h4>
+                                <p>Demuestra compromiso con la salud y bienestar de los colaboradores.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Decisiones informadas</h4>
+                                <p>Base técnica para implementar controles efectivos y priorizar acciones.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Necesitas realizar monitoreos ocupacionales?</h2>
+                <p>Contáctanos hoy mismo y descubre cómo podemos ayudarte a cumplir con la normativa de seguridad y salud en el trabajo, protegiendo la salud de tus colaboradores mediante monitoreos confiables y de alta precisión.</p>
+                
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-primary-custom">Solicitar monitoreo</a>
+                    <a href="tel:+51941722496" class="btn btn-outline-light-custom">Llamar ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="contactModalContent">
+                <!-- Content will be loaded dynamically via AJAX -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+         <script src="whatsapp-chat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Initialize Bootstrap tooltips for navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+
+                    // Handle navbar scroll effect
+                    const nav = document.querySelector('.navbar#mainNav');
+                    const handleScroll = () => {
+                        if (window.scrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+                    };
+
+                    // Throttle scroll event for performance
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return (...args) => {
+                            if (!inThrottle) {
+                                func(...args);
+                                inThrottle = true;
+                                setTimeout(() => inThrottle = false, limit);
+                            }
+                        };
+                    };
+
+                    // Set active nav link based on current page
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href').split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+
+                    window.addEventListener('scroll', throttle(handleScroll, 100));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Counter animation for stats
+            const animateValue = (el, start, end, duration, suffix = '') => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    el.textContent = Math.floor(progress * (end - start) + start) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+
+            const counters = document.querySelectorAll('.stat-number');
+            let hasAnimated = false;
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasAnimated) {
+                            counters.forEach(counter => {
+                                const target = parseInt(counter.dataset.target);
+                                const suffix = counter.textContent.includes('%') ? '%' : '';
+                                animateValue(counter, 0, target, 2000, suffix);
+                            });
+                            hasAnimated = true;
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                if (counters.length > 0) {
+                    observer.observe(counters[0].parentElement.parentElement);
+                }
+            } else {
+                counters.forEach(counter => {
+                    const target = parseInt(counter.dataset.target);
+                    const suffix = counter.textContent.includes('%') ? '%' : '';
+                    animateValue(counter, 0, target, 2000, suffix);
+                });
+            }
+
+            // GSAP Animations for this page
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate service overview
+            gsap.from('.overview-content', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.overview-content',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // Animate service cards
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // Animate methodology steps
+            gsap.utils.toArray('.methodology-step').forEach((step, i) => {
+                gsap.from(step, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.2,
+                    scrollTrigger: {
+                        trigger: step,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // Animate equipment cards
+            gsap.utils.toArray('.equipment-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // Animate benefits section
+            gsap.from('.benefits-container', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.benefits-container',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+            // Modal content loading
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            const modalContent = document.getElementById('contactModalContent');
+                            modalContent.innerHTML = html;
+
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'index.php';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

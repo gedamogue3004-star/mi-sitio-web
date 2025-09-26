@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medio Ambiente | Consultoría QHSEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+    :root {
+        --primary: #454394;
+        --primary-light: #5f5da6;
+        --primary-dark: #343276;
+        --secondary: #8cc053;
+        --secondary-light: #a5d36e;
+        --secondary-dark: #6a9c3f;
+        --light: #ffffff;
+        --dark: #1a1a1a;
+        --text: #333333;
+        --text-light: #6c757d;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --navbar-height: 80px;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Navbar Mobile Improvements */
+    .navbar-toggler {
+        border: none;
+        padding: 0.5rem;
+        font-size: 1.5rem;
+    }
+    
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+    
+    @media (max-width: 991.98px) {
+        .navbar-collapse {
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            margin-top: 0.5rem;
+        }
+    }
+
+    /* Hero Section */
+    .service-hero {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+        color: white;
+        padding: 6rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('assets/img/services/Medio Ambiente (3).jpg') no-repeat center center/cover;
+        opacity: 0.1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb-item a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .breadcrumb-item a:hover {
+        color: var(--secondary);
+    }
+
+    .breadcrumb-item.active {
+        color: var(--secondary);
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .service-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        color: #ffffff !important;
+    }
+
+    .service-subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        margin-bottom: 2.5rem;
+        opacity: 0.9;
+        max-width: 100%;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    /* ===== ACCIONES/BOTONES ===== */
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--gq-secondary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: var(--gq-transition);
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.2);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--gq-secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.3);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(140, 192, 83, 0.25);
+        }
+
+        .gq-navbar__btn-pulse {
+            animation: gq-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes gq-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== MENÚ COLAPSABLE (MÓVIL) ===== */
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler {
+                display: block;
+            }
+
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--gq-nav-bg);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: var(--gq-nav-shadow);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            .gq-navbar__collapse.gq-show {
+                display: flex;
+            }
+
+            .gq-navbar__nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+
+            .gq-navbar__nav-link {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+
+            .gq-navbar__actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-left: 0;
+                padding-top: 1rem;
+                width: 100%;
+            }
+
+            .gq-navbar__btn-contact {
+                width: 100%;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .gq-navbar__logo-img {
+                height: 50px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .gq-navbar__logo-img {
+                height: 45px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .gq-navbar__btn-contact {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .gq-navbar__toggler-text {
+                font-size: 0.9rem;
+            }
+        }
+
+    /* Custom Primary Button */
+    .btn-primary-custom {
+       background-color: #8cc053 !important;
+    border-color: #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important; /* evita desajuste vertical */
+}
+
+    .btn-primary-custom:hover {
+    background-color: #6a9c3f !important;
+    border-color: #6a9c3f !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 25px rgba(140, 192, 83, 0.3) !important;
+}
+
+    /* Custom Outline Button */
+    .btn-outline-light-custom {
+        border: 2px solid #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+    .btn-outline-light-custom:hover {
+       border-color: #6a9c3f !important;
+    background-color: #8cc053 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+    /* Stats Section */
+    .stats-section {
+        padding: 3rem 0;
+        background-color: var(--gray-100);
+    }
+
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        line-height: 1;
+        display: inline-block;
+    }
+
+    .plus {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: bold;
+        margin-left: 2px;
+        color: var(--primary);
+    }
+
+    .stat-number.percent::after {
+        content: "%";
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        margin-left: 0.2rem;
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .stat-text {
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    /* Service Overview */
+    .service-overview {
+        padding: 4rem 0;
+    }
+
+    .overview-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .overview-image {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        position: relative;
+        order: 1;
+    }
+
+    .overview-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .overview-image:hover img {
+        transform: scale(1.03);
+    }
+
+    .overview-text {
+        order: 2;
+    }
+
+    .overview-text h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+    }
+
+    .overview-text p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+    }
+
+    .highlight-text {
+        color: var(--primary);
+        font-weight: 600;
+        position: relative;
+        display: inline-block;
+    }
+
+    .highlight-text::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: rgba(140, 192, 83, 0.3);
+        z-index: -1;
+    }
+
+    /* Services Grid */
+    .services-grid-section {
+        padding: 4rem 0;
+        background-color: var(--gray-100);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .section-header p {
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        color: var(--text-light);
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+        border-top: 4px solid var(--secondary);
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(69, 67, 148, 0.1);
+    }
+
+    .service-card-img {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .service-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-card-img img {
+        transform: scale(1.1);
+    }
+
+    .service-card-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-card-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .service-card-text {
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+        font-size: 0.95rem;
+    }
+
+    .service-card-link {
+        color: var(--secondary);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .service-card-link:hover {
+        color: var(--secondary-dark);
+        gap: 0.8rem;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 4rem 0;
+        background: linear-gradient(to bottom, #f0f8ff 0%, white 100%);
+    }
+
+    .benefits-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .benefits-image {
+        position: relative;
+        order: 1;
+    }
+
+    .benefits-image-main {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .benefits-image-main img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .benefits-image-badge {
+        position: relative;
+        background: var(--secondary);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(140, 192, 83, 0.3);
+        font-weight: 700;
+        text-align: center;
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    .benefits-image-badge .number {
+        font-size: 2.5rem;
+        line-height: 1;
+        display: block;
+    }
+
+    .benefits-image-badge .text {
+        font-size: 0.9rem;
+    }
+
+    .benefits-content {
+        order: 2;
+    }
+
+    .benefits-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+    }
+
+    .benefits-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .benefits-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .benefits-list .icon {
+        background: rgba(140, 192, 83, 0.1);
+        color: var(--secondary);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.2rem;
+    }
+
+    .benefits-list .text {
+        flex-grow: 1;
+    }
+
+    .benefits-list h4 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .benefits-list p {
+        color: var(--text);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+    /* Compliance Section */
+    .compliance-section {
+        padding: 4rem 0;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        color: white;
+    }
+
+    .compliance-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .compliance-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+    }
+
+    .compliance-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .compliance-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .compliance-list .icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.1rem;
+    }
+
+    .compliance-list .text {
+        flex-grow: 1;
+    }
+
+    .compliance-list h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #ffffff;
+    }
+
+    .compliance-list p {
+        opacity: 0.9;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .compliance-image {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        order: -1;
+    }
+
+    .compliance-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 4rem 0;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .cta-content {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .cta-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+    }
+
+    .cta-content p {
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+
+    .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Responsive improvements */
+    @media (min-width: 576px) {
+        .service-hero {
+            padding: 7rem 0 4rem;
+        }
+        
+        .hero-cta,
+        .cta-buttons {
+            flex-direction: row;
+        }
+        
+        .hero-cta .btn,
+        .cta-buttons .btn {
+            width: auto;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .overview-content,
+        .benefits-container,
+        .compliance-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .overview-image {
+            order: 2;
+        }
+        
+        .overview-text {
+            order: 1;
+        }
+        
+        .benefits-image {
+            order: 2;
+        }
+        
+        .benefits-content {
+            order: 1;
+        }
+        
+        .benefits-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            margin-top: 0;
+        }
+        
+        .compliance-image {
+            order: 2;
+        }
+        
+        .stats-container {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @media (min-width: 992px) {
+        .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .service-hero {
+            padding: 8rem 0 5rem;
+        }
+        
+        .service-subtitle {
+            max-width: 700px;
+        }
+        
+        .section-header p {
+            max-width: 700px;
+        }
+        
+        .cta-buttons {
+            flex-direction: row;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .hero-cta,
+        .cta-buttons {
+            flex-direction: column;
+        }
+        
+        .btn-primary-custom,
+        .btn-outline-light-custom {
+            width: 100%;
+        }
+        
+        .benefits-image-badge {
+            position: relative;
+            bottom: 0;
+            right: 0;
+            margin: 1rem auto 0;
+            width: 120px;
+        }
+        
+        .benefits-list li,
+        .compliance-list li {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.8rem;
+        }
+        
+        .benefits-list .icon,
+        .compliance-list .icon {
+            align-self: center;
+        }
+    }
+
+    /* Extra large devices (large desktops, 1200px and up) */
+    @media (min-width: 1200px) {
+        .container {
+            max-width: 1140px;
+        }
+        
+        .service-card {
+            max-width: 100%;
+        }
+    }
+
+    /* High resolution devices */
+    @media (min-width: 1400px) {
+        .container {
+            max-width: 1320px;
+        }
+    }
+
+    /* Orientation adjustments */
+    @media (max-height: 500px) and (orientation: landscape) {
+        .service-hero {
+            padding: 5rem 0 3rem;
+        }
+        
+        .service-title {
+            font-size: 2rem;
+        }
+    }
+
+    /* Reduced motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+        
+        .service-card:hover,
+        .btn-primary-custom:hover,
+        .btn-outline-light-custom:hover {
+            transform: none;
+        }
+        
+        .overview-image img,
+        .service-card-img img {
+            transition: none;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="service-title">Medio Ambiente</h1>
+                <p class="service-subtitle">Implementamos soluciones ambientales integrales para gestionar impactos, cumplir normativas y promover la sostenibilidad en tu organización.</p>
+                
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn btn-primary-custom">Solicitar diagnóstico</a>
+                    <a href="#beneficios" class="btn btn-outline-light-custom">Ver beneficios</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-container">
+
+      <div class="stat-item">
+        <div class="stat-number percent" data-target="95">0</div>
+        <div class="stat-text">Reducción de huella de carbono</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number" data-target="120">0</div>
+        <div class="stat-text">Proyectos ambientales</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number" data-target="100">0</div>
+        <div class="stat-text">Clientes satisfechos</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-text">Años de experiencia</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Service Overview -->
+    <section class="service-overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-image">
+                    <img src="assets/img/services/Documento A4 Horizontal Notas Geométrico Profesional Abstracto Minimalista Azul y Amarillo (2).jpg" alt="Consultoría ambiental y sostenibilidad">
+                </div>
+                <div class="overview-text">
+                    <h2>Gestión Ambiental Estratégica para tu Organización</h2>
+                    <p>En <span class="highlight-text">Gestión QHSEC</span> ofrecemos soluciones ambientales estratégicas para que tu organización gestione sus impactos, cumpla con la normativa vigente y adopte prácticas sostenibles que generen valor a largo plazo.</p>
+                    <p>Implementamos <span class="highlight-text">Sistemas de Gestión Ambiental ISO 14001</span>, realizamos evaluaciones de impacto ambiental, gestionamos residuos, optimizamos el uso de recursos y diseñamos estrategias de economía circular.</p>
+                    <p>Contamos con <span class="highlight-text">especialistas certificados</span> y tecnología avanzada para el monitoreo ambiental, asegurando el cumplimiento legal y la mejora continua del desempeño ambiental de tu organización.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+<section class="services-grid-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nuestros Servicios Ambientales</h2>
+            <p>Soluciones integrales para la sostenibilidad empresarial, adaptadas a cada organización y sector</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/sistema-gestion-ambiental.jpg" alt="Sistema de gestión ambiental">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Sistemas de Gestión Ambiental</h3>
+                    <p class="service-card-text">Implementación y certificación de sistemas ISO 14001 que garantizan eficiencia, cumplimiento normativo y mejora continua en tu organización.</p>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/evaluacion-impacto-ambiental.jpg" alt="Evaluación de impacto ambiental">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Evaluación de Impacto Ambiental</h3>
+                    <p class="service-card-text">Elaboración de EIA, EIA-d, PAMA y otros instrumentos requeridos por la legislación peruana para garantizar un desarrollo sostenible.</p>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/gestion-residuos.jpg" alt="Gestión de residuos sólidos">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Gestión Integral de Residuos</h3>
+                    <p class="service-card-text">Programas completos de segregación, almacenamiento, transporte y disposición final de residuos, asegurando sostenibilidad y cumplimiento legal.</p>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/aguas-residuales.jpg" alt="Tratamiento de aguas residuales">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Gestión de Recursos Hídricos</h3>
+                    <p class="service-card-text">Monitoreo de calidad de agua, tratamiento de efluentes, optimización del consumo y planes de reúso de agua para un manejo responsable del recurso hídrico.</p>
+                </div>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/emisiones-atmosfericas.jpg" alt="Control de emisiones atmosféricas">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Control de Emisiones Atmosféricas</h3>
+                    <p class="service-card-text">Medición de emisiones y monitoreo de calidad del aire, junto con estrategias para reducir contaminantes y cumplir los límites legales.</p>
+                </div>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/eficiencia-energetica.jpg" alt="Eficiencia energética">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Eficiencia Energética y Huella de Carbono</h3>
+                    <p class="service-card-text">Auditorías energéticas, cálculo de huella de carbono y desarrollo de estrategias para la neutralidad climática de tu organización.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="beneficios">
+        <div class="container">
+            <div class="benefits-container">
+                <div class="benefits-image">
+                    <div class="benefits-image-main">
+                        <img src="assets/img/services/Documento A4 Horizontal Notas Geométrico Profesional Abstracto Minimalista Azul y Amarillo (3).jpg" alt="Beneficios de la gestión ambiental">
+                    </div>
+                    <div class="benefits-image-badge">
+                        <span class="number">60%</span>
+                        <span class="text">de ahorro en recursos</span>
+                    </div>
+                </div>
+                <div class="benefits-content">
+                    <h2>Beneficios de una gestión ambiental efectiva</h2>
+                    <ul class="benefits-list">
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Cumplimiento normativo</h4>
+                                <p>Evita sanciones y multas por incumplimiento de la legislación ambiental peruana.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Reducción de costos operativos</h4>
+                                <p>Optimización en el consumo de agua, energía y materias primas genera ahorros significativos.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Mejora de imagen corporativa</h4>
+                                <p>Fortalecimiento de la reputación y ventaja competitiva en el mercado.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Sostenibilidad a largo plazo</h4>
+                                <p>Asegura la continuidad operativa y el acceso a mercados con exigentes estándares ambientales.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Responsabilidad social</h4>
+                                <p>Contribución al bienestar de las comunidades y protección del medio ambiente.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+<section class="compliance-section">
+    <div class="container">
+        <div class="compliance-container">
+            <div class="compliance-content">
+                <h2>Cumplimiento Normativo Ambiental</h2>
+                <p>En <span class="highlight-text">Gestión QHSEC</span> aseguramos que tu organización cumpla con la normativa ambiental peruana e internacional, incluyendo:</p>
+                
+                <ul class="compliance-list">
+                    <li>
+                        <div class="icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="text">
+                            <h4>Ley General del Ambiente</h4>
+                            <p>Ley N° 28611 y su reglamento, marco general de la gestión ambiental en el Perú.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="text">
+                            <h4>Ley de Gestión Integral de Residuos Sólidos</h4>
+                            <p>Ley N° 1278 y su reglamento, asegurando la correcta gestión de residuos.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="text">
+                            <h4>Ley de Recursos Hídricos</h4>
+                            <p>Ley N° 29338 y estándares de calidad ambiental para agua, garantizando un manejo responsable de los recursos hídricos.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="text">
+                            <h4>Límites Máximos Permisibles (LMP)</h4>
+                            <p>Cumplimiento de LMP para emisiones atmosféricas y efluentes líquidos, asegurando la protección del entorno y la salud.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="compliance-image">
+                <img src="assets/img/services/cumplimiento-ambiental.jpg" alt="Cumplimiento normativo ambiental">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para transformar tu gestión ambiental?</h2>
+                <p>Contáctanos hoy mismo y descubre cómo podemos ayudarte a implementar soluciones ambientales efectivas que generen valor para tu organización y el planeta.</p>
+                
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-primary-custom">Solicitar consultoría</a>
+                    <a href="tel:+51941722496" class="btn btn-outline-light-custom">Llamar ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="contactModalContent">
+                <!-- Content will be loaded dynamically via AJAX -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+         <script src="whatsapp-chat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Initialize Bootstrap tooltips for navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+
+                    // Handle navbar scroll effect
+                    const nav = document.querySelector('.navbar#mainNav');
+                    const handleScroll = () => {
+                        if (window.scrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+                    };
+
+                    // Throttle scroll event for performance
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return (...args) => {
+                            if (!inThrottle) {
+                                func(...args);
+                                inThrottle = true;
+                                setTimeout(() => inThrottle = false, limit);
+                            }
+                        };
+                    };
+
+                    // Set active nav link based on current page
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href').split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+
+                    window.addEventListener('scroll', throttle(handleScroll, 100));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Counter animation for stats
+            const animateValue = (el, start, end, duration, suffix = '') => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    el.textContent = Math.floor(progress * (end - start) + start) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+
+            const counters = document.querySelectorAll('.stat-number');
+            let hasAnimated = false;
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasAnimated) {
+                            counters.forEach(counter => {
+                                const target = parseInt(counter.dataset.target);
+                                animateValue(counter, 0, target, 2000);
+                            });
+                            hasAnimated = true;
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                if (counters.length > 0) {
+                    observer.observe(counters[0].parentElement.parentElement);
+                }
+            } else {
+                counters.forEach(counter => {
+                    const target = parseInt(counter.dataset.target);
+                    animateValue(counter, 0, target, 2000);
+                });
+            }
+
+            // GSAP Animations for this page
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Animate service overview
+            gsap.from('.overview-content', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.overview-content',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // Animate service cards
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    delay: i * 0.1,
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // Animate benefits section
+            gsap.from('.benefits-container', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.benefits-container',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // Animate compliance section
+            gsap.from('.compliance-container', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.compliance-container',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // Modal content loading
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            const modalContent = document.getElementById('contactModalContent');
+                            modalContent.innerHTML = html;
+
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'index.php';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

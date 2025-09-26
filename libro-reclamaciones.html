@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de Reclamaciones - Gestión QHSEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --light: #ffffff;
+            --dark: #1a1a1a;
+            --text: #333333;
+            --text-light: #6c757d;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --navbar-height: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--gray-100);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== NAVBAR STYLES ===== */
+        .gq-navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1030;
+            transition: all 0.3s ease;
+        }
+
+        .gq-navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .gq-navbar__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+
+        .gq-navbar__toggler {
+            display: none;
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .gq-navbar__nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 1.5rem;
+        }
+
+        .gq-navbar__nav-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .gq-navbar__nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--secondary);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler {
+                display: block;
+            }
+
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                flex-direction: column;
+                gap: 1rem;
+                display: none;
+            }
+
+            .gq-navbar__collapse.show {
+                display: flex;
+            }
+
+            .gq-navbar__nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+
+            .gq-navbar__nav-link {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                width: 100%;
+                border-bottom: 1px solid var(--gray-200);
+            }
+
+            .gq-navbar__actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .gq-navbar__btn-contact {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .complaint-header {
+            position: relative;
+            overflow: hidden;
+            padding: 7rem 0 4rem;
+            margin-top: var(--navbar-height);
+            color: var(--light);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+        }
+
+        .complaint-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('assets/img/services/librodereclamaciones.jpg') no-repeat center center;
+            opacity: 0.15;
+            z-index: 0;
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .complaint-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .complaint-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        /* ===== FORM STYLES ===== */
+        .complaint-content {
+            padding: 2rem 0;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .complaint-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            margin: 0 1rem;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #5a58a5 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .progress-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .progress-step.active .step-icon {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .progress-step.completed .step-icon {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+            color: #718096;
+        }
+
+        .progress-step.active .step-label,
+        .progress-step.completed .step-label {
+            color: var(--text);
+        }
+
+        .form-content {
+            padding: 2rem;
+        }
+
+        .info-panel {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .info-panel h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-panel ul {
+            padding-left: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        .info-panel li {
+            margin-bottom: 0.8rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary);
+        }
+
+        .form-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .required-field::after {
+            content: '*';
+            color: #dc3545;
+            margin-left: 0.25rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-nav {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-prev {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-prev:hover {
+            background-color: #f8f9fa;
+            border-color: var(--primary);
+        }
+
+        .btn-next, .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            background-color: #39377c;
+            border-color: #39377c;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-dark);
+            border-color: var(--secondary-dark);
+        }
+
+        .invalid-feedback {
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            border: none;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Modal styles */
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .complaint-number {
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1.5rem 0;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .complaint-header {
+                padding: 5rem 1rem 2.5rem;
+            }
+            
+            .complaint-title {
+                font-size: 2rem;
+            }
+            
+            .complaint-subtitle {
+                font-size: 1rem;
+            }
+            
+            .form-progress {
+                padding: 1rem;
+                overflow-x: auto;
+            }
+            
+            .progress-step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .step-label {
+                font-size: 0.75rem;
+            }
+            
+            .form-content {
+                padding: 1.5rem;
+            }
+            
+            .form-section {
+                padding: 1.25rem;
+            }
+            
+            .btn-nav {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .form-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-nav {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .complaint-header {
+                padding: 4rem 1rem 2rem;
+            }
+            
+            .complaint-title {
+                font-size: 1.6rem;
+            }
+            
+            .form-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .complaint-container {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Header Section -->
+    <section class="complaint-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="complaint-title">Libro de Reclamaciones</h1>
+                <p class="complaint-subtitle">Gestión QHSEC pone a tu disposición el Libro de Reclamaciones virtual, conforme a lo establecido en el Código de Protección y Defensa del Consumidor (Ley N.° 29571).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Content -->
+    <section class="complaint-content">
+        <div class="container complaint-container">
+
+            <!-- Header del formulario -->
+            <div class="form-header">
+                <h2>Formulario de Reclamo/Queja</h2>
+                <p>Complete la siguiente información para registrar su solicitud</p>
+            </div>
+
+            <!-- Indicador de progreso -->
+            <div class="form-progress">
+                <div class="progress-step active">
+                    <div class="step-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="step-label">Datos Personales</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <span class="step-label">Servicio</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <span class="step-label">Detalles</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <span class="step-label">Consentimiento</span>
+                </div>
+            </div>
+
+            <!-- SECCIÓN: Información importante -->
+            <div class="form-content">
+                <div class="info-panel">
+                    <h3><i class="fas fa-info-circle"></i> Información importante</h3>
+                    <ul>
+                        <li>Tu reclamo o queja será atendido dentro del plazo máximo establecido por la normativa vigente (30 días calendario).</li>
+                        <li>La presentación de este reclamo no impide que puedas acudir a otras vías de solución de controversias.</li>
+                        <li>Con la presentación del reclamo, autorizas a Gestión QHSEC a dar tratamiento a tus datos personales conforme a la Ley de Protección de Datos Personales (Ley N.° 29733).</li>
+                    </ul>
+                </div>
+
+                <form id="complaintForm" class="complaint-form needs-validation" novalidate>
+
+                    <!-- SECCIÓN 2.1: Datos del consumidor -->
+                    <section class="form-section datos-consumidor">
+                        <h3><i class="fas fa-user"></i> Datos del consumidor</h3>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label required-field">Nombres completos</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                <div class="invalid-feedback">Por favor ingresa tus nombres completos.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="apellidos" class="form-label required-field">Apellidos completos</label>
+                                <input type="text" class="form-control" id="apellidos" name="apellidos" required>
+                                <div class="invalid-feedback">Por favor ingresa tus apellidos completos.</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="tipoDocumento" class="form-label required-field">Tipo de documento</label>
+                                <select class="form-select" id="tipoDocumento" name="tipoDocumento" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="dni">DNI</option>
+                                    <option value="ce">Carnet de Extranjería</option>
+                                    <option value="pasaporte">Pasaporte</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                                <div class="invalid-feedback">Por favor selecciona un tipo de documento.</div>
+                            </div>
+
+                            <div class="col-md-8 mb-3">
+                                <label for="numeroDocumento" class="form-label required-field">Número de documento</label>
+                                <input type="text" class="form-control" id="numeroDocumento" name="numeroDocumento" required>
+                                <div class="invalid-feedback">Por favor ingresa tu número de documento.</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="direccion" class="form-label required-field">Dirección</label>
+                                <input type="text" class="form-control" id="direccion" name="direccion" required>
+                                <div class="invalid-feedback">Por favor ingresa tu dirección.</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="telefono" class="form-label required-field">Teléfono</label>
+                                <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                                <div class="invalid-feedback">Por favor ingresa tu número de teléfono.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label required-field">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                            <div class="invalid-feedback">Por favor ingresa un correo electrónico válido.</div>
+                            <div class="form-text">Te enviaremos la confirmación y seguimiento de tu reclamo a este correo.</div>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN 2.2: Datos del servicio -->
+                    <section class="form-section datos-servicio">
+                        <h3><i class="fas fa-concierge-bell"></i> Datos del servicio contratado</h3>
+
+                        <div class="mb-3">
+                            <label for="servicio" class="form-label required-field">Descripción del servicio adquirido o solicitado</label>
+                            <input type="text" class="form-control" id="servicio" name="servicio" required>
+                            <div class="invalid-feedback">Por favor describe el servicio.</div>
+                            <div class="form-text">Ejemplo: "Capacitación en seguridad industrial", "Auditoría QHSE", etc.</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="fechaServicio" class="form-label">Fecha del servicio (opcional)</label>
+                                <input type="date" class="form-control" id="fechaServicio" name="fechaServicio">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="numeroContrato" class="form-label">Número de contrato o referencia (opcional)</label>
+                                <input type="text" class="form-control" id="numeroContrato" name="numeroContrato">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN 2.3: Detalle del reclamo o queja -->
+                    <section class="form-section detalle-reclamo">
+                        <h3><i class="fas fa-clipboard-list"></i> Detalle del reclamo o queja</h3>
+
+                        <div class="mb-3">
+                            <label class="form-label required-field">Tipo de solicitud</label>
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoSolicitud" id="reclamo" value="reclamo" required>
+                                    <label class="form-check-label" for="reclamo">
+                                        <span class="fw-bold">Reclamo</span> - Problema con servicio contratado
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tipoSolicitud" id="queja" value="queja">
+                                    <label class="form-check-label" for="queja">
+                                        <span class="fw-bold">Queja</span> - Comentario o sugerencia
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">Por favor selecciona un tipo de solicitud.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label required-field">Descripción detallada</label>
+                            <textarea class="form-control" id="descripcion" name="descripcion" rows="5" required placeholder="Describe con el mayor detalle posible tu reclamo o queja, incluyendo fechas, personas involucradas y cualquier información relevante."></textarea>
+                            <div class="invalid-feedback">Por favor proporciona una descripción detallada.</div>
+                            <div class="form-text">Sé lo más específico posible para ayudarnos a resolver tu caso eficientemente.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pedido" class="form-label required-field">¿Qué solución esperas?</label>
+                            <textarea class="form-control" id="pedido" name="pedido" rows="3" required placeholder="Describe qué esperas que hagamos para resolver tu reclamo o queja."></textarea>
+                            <div class="invalid-feedback">Por favor describe la solución que esperas.</div>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN 2.4: Consentimiento -->
+                    <section class="form-section consentimiento">
+                        <h3><i class="fas fa-shield-alt"></i> Consentimiento y autorización</h3>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="consentimiento" required>
+                                <label class="form-check-label" for="consentimiento">
+                                    Autorizo a Gestión QHSEC a dar tratamiento a mis datos personales conforme a la Ley de Protección de Datos Personales (Ley N.° 29733) y su reglamento.
+                                </label>
+                                <div class="invalid-feedback">Debes aceptar el consentimiento para continuar.</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="veracidad" required>
+                                <label class="form-check-label" for="veracidad">
+                                    Declaro que la información proporcionada es veraz y completa. Soy consciente que proporcionar información falsa puede tener consecuencias legales.
+                                </label>
+                                <div class="invalid-feedback">Debes aceptar la declaración de veracidad.</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Navegación del formulario -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn-nav btn-prev" id="prevButton" disabled>
+                            <i class="fas fa-arrow-left me-2"></i>Anterior
+                        </button>
+                        <button type="button" class="btn-nav btn-next" id="nextButton">
+                            Siguiente<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button type="submit" class="btn-nav btn-submit" id="submitButton">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar Reclamo / Queja
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">Reclamo/Queja Registrado</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>¡Gracias por contactarnos!</h4>
+                    <p>Tu solicitud ha sido registrada exitosamente. Nos pondremos en contacto contigo dentro de las próximas 48 horas hábiles.</p>
+                    
+                    <div class="complaint-number">
+                        <i class="fas fa-hashtag me-2"></i>Número de seguimiento: <span id="numeroSeguimiento">-</span>
+                    </div>
+                    
+                    <p class="text-muted">Hemos enviado una copia de esta confirmación a tu correo electrónico.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>Imprimir comprobante
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="errorModalLabel">Error al enviar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon text-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h4>¡Lo sentimos!</h4>
+                    <p id="errorMessage">Ha ocurrido un error al enviar tu reclamo. Por favor, inténtalo de nuevo más tarde.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="whatsapp-chat.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navbar toggle functionality
+            function initNavbar() {
+                const navbarToggler = document.querySelector('.gq-navbar__toggler');
+                const navbarCollapse = document.querySelector('.gq-navbar__collapse');
+                
+                if (navbarToggler && navbarCollapse) {
+                    navbarToggler.addEventListener('click', function() {
+                        navbarCollapse.classList.toggle('show');
+                    });
+
+                    // Cerrar navbar al hacer clic en un enlace (en móviles)
+                    const navLinks = document.querySelectorAll('.gq-navbar__nav-link');
+                    navLinks.forEach(link => {
+                        link.addEventListener('click', () => {
+                            if (window.innerWidth < 992) {
+                                navbarCollapse.classList.remove('show');
+                            }
+                        });
+                    });
+
+                    // Cerrar navbar al hacer clic fuera
+                    document.addEventListener('click', function(event) {
+                        const isClickInsideNavbar = navbarToggler.contains(event.target) || 
+                                                   navbarCollapse.contains(event.target);
+                        
+                        if (!isClickInsideNavbar && navbarCollapse.classList.contains('show')) {
+                            navbarCollapse.classList.remove('show');
+                        }
+                    });
+                }
+            }
+
+            // Scroll to top button
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Form navigation functionality
+            const sections = document.querySelectorAll('.form-section');
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+            const submitButton = document.getElementById('submitButton');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            
+            let currentSection = 0;
+            
+            // Ocultar todas las secciones excepto la primera
+            sections.forEach((section, index) => {
+                if (index !== 0) {
+                    section.style.display = 'none';
+                }
+            });
+            
+            function updateButtons() {
+                prevButton.disabled = currentSection === 0;
+                nextButton.style.display = currentSection < sections.length - 1 ? 'flex' : 'none';
+                submitButton.style.display = currentSection === sections.length - 1 ? 'block' : 'none';
+                
+                // Actualizar progreso
+                progressSteps.forEach((step, index) => {
+                    step.classList.remove('active', 'completed');
+                    if (index < currentSection) {
+                        step.classList.add('completed');
+                    } else if (index === currentSection) {
+                        step.classList.add('active');
+                    }
+                });
+            }
+            
+            nextButton.addEventListener('click', function() {
+                const currentFormSection = sections[currentSection];
+                const inputs = currentFormSection.querySelectorAll('input, select, textarea');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (input.hasAttribute('required') && !input.value) {
+                        input.classList.add('is-invalid');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('is-invalid');
+                    }
+                });
+                
+                if (isValid) {
+                    sections[currentSection].style.display = 'none';
+                    currentSection++;
+                    sections[currentSection].style.display = 'block';
+                    updateButtons();
+                    
+                    window.scrollTo({
+                        top: sections[currentSection].offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            prevButton.addEventListener('click', function() {
+                sections[currentSection].style.display = 'none';
+                currentSection--;
+                sections[currentSection].style.display = 'block';
+                updateButtons();
+                
+                window.scrollTo({
+                    top: sections[currentSection].offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+            
+            updateButtons();
+            
+            // Validación en tiempo real
+            document.querySelectorAll('input, select, textarea').forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+
+            // Form submission
+            const complaintForm = document.getElementById('complaintForm');
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+            
+            complaintForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                if (!complaintForm.checkValidity()) {
+                    e.stopPropagation();
+                    complaintForm.classList.add('was-validated');
+                    return;
+                }
+                
+                const consentimiento = document.getElementById('consentimiento');
+                const veracidad = document.getElementById('veracidad');
+                
+                if (!consentimiento.checked || !veracidad.checked) {
+                    alert('Debe aceptar los términos de consentimiento y veracidad de la información.');
+                    return;
+                }
+                
+                const originalText = submitButton.innerHTML;
+                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+                submitButton.disabled = true;
+                
+                try {
+                    const formData = {
+                        nombre: document.getElementById('nombre').value,
+                        apellidos: document.getElementById('apellidos').value,
+                        tipoDocumento: document.getElementById('tipoDocumento').value,
+                        numeroDocumento: document.getElementById('numeroDocumento').value,
+                        direccion: document.getElementById('direccion').value,
+                        telefono: document.getElementById('telefono').value,
+                        email: document.getElementById('email').value,
+                        servicio: document.getElementById('servicio').value,
+                        fechaServicio: document.getElementById('fechaServicio').value,
+                        numeroContrato: document.getElementById('numeroContrato').value,
+                        tipoSolicitud: document.querySelector('input[name="tipoSolicitud"]:checked').value,
+                        descripcion: document.getElementById('descripcion').value,
+                        pedido: document.getElementById('pedido').value,
+                        fechaEnvio: new Date().toISOString()
+                    };
+                    
+                    console.log("Enviando datos:", formData);
+                    
+                    const response = await fetch('procesar_reclamo.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: new URLSearchParams(formData).toString()
+                    });
+                    
+                    const result = await response.text();
+                    
+                    if (response.ok) {
+                        const trackingNumber = result;
+                        document.getElementById('numeroSeguimiento').textContent = trackingNumber;
+                        successModal.show();
+                        complaintForm.reset();
+                        complaintForm.classList.remove('was-validated');
+                    } else {
+                        throw new Error(result || 'Error en el servidor');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    document.getElementById('errorMessage').textContent = 
+                        'Error al enviar el formulario: ' + error.message;
+                    errorModal.show();
+                } finally {
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                }
+            });
+
+            // Set current date as default for service date
+            document.getElementById('fechaServicio').valueAsDate = new Date();
+            
+            // Load navbar and footer
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    initNavbar(); // Initialize navbar after loading
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestión QHSEC ofrece servicios profesionales en auditorías, monitoreos, capacitaciones, inspecciones, vigilancia médica, higiene ocupacional, seguridad en el trabajo y gestión ambiental en Lima, Perú.">
+    <meta name="keywords" content="Gestión QHSEC, auditorías, monitoreos, capacitaciones, inspecciones, vigilancia médica, higiene ocupacional, seguridad en el trabajo, salud ocupacional, medio ambiente, trámite ITSE, Ley 29783, ISO 9001, ISO 14001, ISO 45001, Lima, Perú">
+    <meta name="author" content="Gestión QHSEC">
+    <meta property="og:title" content="Gestión QHSEC - Servicios Profesionales">
+    <meta property="og:description" content="Soluciones integrales en seguridad, salud ocupacional y sostenibilidad para tu empresa en Perú.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gestionqhsec.com/servicios">
+    <meta property="og:image" content="assets/img/logo.png">
+    <title>Gestión QHSEC - Servicios Profesionales</title>  
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQov1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous">
+
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --text-dark: #1a1a1a;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease-in-out;
+            --navbar-height: 80px;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        /* Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .services-hero {
+            position: relative;
+            background: url('assets/img/1-1-scaled.jpg') no-repeat center center;
+            background-size: cover;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 0;
+            overflow: hidden;
+            margin-top: var(--navbar-height);
+        }
+
+        .services-hero .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(69, 67, 148, 0.4) 0%, rgba(52, 50, 118, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .services-hero .hero-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 1.5rem;
+        }
+
+        .services-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.3rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .services-hero .hero-lead {
+            font-family: 'Poppins', sans-serif;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            line-height: 1.5;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .services-btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 5px 20px rgba(69, 67, 148, 0.4);
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .services-btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(140, 192, 83, 0.5);
+            color: var(--white);
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-header span {
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-item {
+            position: relative;
+            height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            background: var(--white);
+            border: 1px solid rgba(69, 67, 148, 0.1);
+            text-decoration: none;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(69, 67, 148, 0.15);
+        }
+
+        .service-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .service-item:hover .service-bg {
+            transform: scale(1.05);
+        }
+
+        .service-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(69, 67, 148, 0.85) 0%, rgba(69, 67, 148, 0.6) 50%, rgba(69, 67, 148, 0.3) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .service-content {
+            color: var(--white);
+            width: 100%;
+            position: relative;
+            z-index: 3;
+        }
+
+        .service-content h3 {
+            font-size: clamp(1.4rem, 2vw, 1.6rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .service-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 50%;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+
+        .service-item:hover .service-arrow {
+            transform: translateX(5px);
+            background: var(--secondary-dark);
+        }
+
+        /* Benefits Section */
+        .benefits-highlight {
+            position: relative;
+            padding: 5rem 2rem;
+            background: var(--white);
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .benefits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .benefits-list {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 2rem 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid rgba(69, 67, 148, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .benefit-item[data-animate="fade-in"] {
+            animation: fadeInLeft 0.6s ease-out forwards;
+        }
+
+        .benefit-item:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-item:nth-child(3) { animation-delay: 0.4s; }
+
+        .benefit-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(69, 67, 148, 0.15);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(140, 192, 83, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 1.5rem;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .benefit-item:hover .benefit-icon {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .benefit-text {
+            text-align: left;
+        }
+
+        .benefit-text h3 {
+            font-size: clamp(1.3rem, 2vw, 1.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .benefit-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .benefit-item:hover .benefit-text h3::after {
+            width: 50%;
+        }
+
+        .benefit-text p {
+            font-size: clamp(0.95rem, 1.5vw, 1rem);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0 0 0.5rem;
+        }
+
+        .competitive-edge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            background: rgba(140, 192, 83, 0.1);
+            transition: var(--transition);
+        }
+
+        .benefit-item:hover .competitive-edge {
+            color: var(--white);
+            background: var(--secondary);
+        }
+
+        .card-hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(140, 192, 83, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .benefit-item:hover .card-hover {
+            opacity: 1;
+        }
+
+        /* Image Carousel */
+        .image-carousel {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            height: 630px;
+        }
+
+        #benefitsCarousel {
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+            position: relative;
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-caption {
+            padding: 2rem;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            position: absolute;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+        }
+
+        .carousel-item.active .carousel-caption {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.5s;
+        }
+
+        .carousel-caption h4 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .carousel-caption p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+        }
+
+        .carousel-control-prev, 
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-carousel:hover .carousel-control-prev,
+        .image-carousel:hover .carousel-control-next {
+            opacity: 1;
+        }
+
+        .carousel-control-prev {
+            left: 20px;
+        }
+
+        .carousel-control-next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            bottom: 20px;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 5px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            transition: var(--transition);
+        }
+
+        .carousel-indicators button.active {
+            background-color: var(--white);
+            transform: scale(1.3);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 2rem;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .faq-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .faq-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .title-highlight {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(140, 192, 83, 0.3);
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        .faq-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .header-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .faq-content {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .faq-item {
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(69, 67, 148, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 600;
+            color: var(--primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(69, 67, 148, 0.05);
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        .faq-item.active .faq-question {
+            background: rgba(140, 192, 83, 0.1);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            opacity: 1;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-answer p {
+            padding: 0 2rem;
+            margin: 0;
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: clamp(0.95rem, 1.5vw, 1rem);
+        }
+
+        .faq-contact {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(69, 67, 148, 0.1);
+            border: 1px solid rgba(69, 67, 148, 0.1);
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(69, 67, 148, 0.15);
+        }
+
+        .contact-card h3 {
+            font-size: clamp(1.3rem, 2vw, 1.4rem);
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .contact-card > p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            font-size: clamp(0.9rem, 1.5vw, 0.95rem);
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .method-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(69, 67, 148, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .contact-method:hover .method-icon {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .method-info {
+            text-align: left;
+        }
+
+        .method-info span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .method-info a, .method-info p {
+            font-weight: 600;
+            color: var(--primary);
+            margin: 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .method-info a:hover, .method-info a:focus {
+            color: var(--secondary);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary);
+            color: var(--white);
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+            gap: 0.5rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .cta-button:hover, .cta-button:focus {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(140, 192, 83, 0.3);
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            background-color: #ffffff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background-color: #ffffff;
+        }
+
+        .form-control {
+            border: 1px solid var(--text-light);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            padding: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+            outline: none;
+        }
+
+        .form-floating > label {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary);
+        }
+
+        .invalid-feedback {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #dc3545;
+        }
+
+        .modal-footer .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(69, 67, 148, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+            width: 1.5em;
+            height: 1.5em;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        #submitSuccessMessage, #submitErrorMessage {
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid var(--text-light);
+            font-family: 'Inter', sans-serif;
+        }
+
+        #submitSuccessMessage .text-success {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        #submitErrorMessage .text-danger {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .services-hero h1 { font-size: clamp(2.3rem, 4vw, 4rem); }
+            .services-hero .hero-lead { font-size: clamp(1.1rem, 2vw, 1.6rem); }
+        }
+
+        @media (max-width: 992px) {
+            .services-hero { min-height: 60vh; }
+            .services-hero h1 { font-size: clamp(2.3rem, 3.5vw, 3.5rem); }
+            .services-hero .hero-lead { font-size: clamp(1.1rem, 2vw, 1.4rem); }
+            .services-btn-primary { padding: 0.875rem 2rem; font-size: clamp(0.95rem, 1.5vw, 1.1rem); }
+            .faq-content { grid-template-columns: 1fr; gap: 2rem; }
+            .faq-contact { position: static; order: 1; }
+            .contact-card { max-width: 600px; margin: 0 auto; }
+            .benefits-container { gap: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .services-hero { min-height: 50vh; }
+            .services-hero h1 { font-size: clamp(2.3rem, 3vw, 2.8rem); }
+            .services-hero .hero-lead { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
+            .services-btn-primary { padding: 0.75rem 1.8rem; font-size: clamp(0.95rem, 1.5vw, 1rem); }
+            .services-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: clamp(2rem, 3vw, 2.2rem); }
+            .service-item { height: 250px; }
+            .faq-section { padding: 4rem 1.5rem; }
+            .faq-title { font-size: clamp(1.8rem, 3.5vw, 2.2rem); }
+            .faq-subtitle { font-size: clamp(1rem, 2vw, 1.1rem); }
+            .faq-question { padding: 1.2rem 1.5rem; font-size: clamp(0.95rem, 1.5vw, 1rem); }
+            .faq-answer p { padding: 0 1.5rem 1.2rem; font-size: clamp(0.9rem, 1.5vw, 0.95rem); }
+            .contact-card { padding: 1.5rem; }
+            .contact-methods { gap: 1rem; }
+            .contact-method { flex-direction: row; align-items: center; gap: 0.8rem; }
+            .benefits-highlight { padding: 4rem 0; }
+            .benefit-item { flex-direction: column; text-align: left; padding: 1.8rem 1.5rem; margin-bottom: 1.2rem; }
+            .benefit-icon { margin: 0 0 1.2rem 0; align-self: flex-start; }
+            .benefit-text h3::after { left: 0; transform: none; }
+            .benefit-item:hover .benefit-text h3::after { width: 50%; }
+            .image-carousel { height: 400px; order: -1; }
+            .carousel-control-prev, .carousel-control-next { opacity: 1; width: 40px; height: 40px; }
+        }
+
+        @media (max-width: 576px) {
+            .services-hero { min-height: 45vh; }
+            .services-hero h1 { font-size: clamp(2rem, 3vw, 2.3rem); }
+            .services-hero .hero-lead { font-size: clamp(1rem, 1.8vw, 1.1rem); }
+            .services-btn-primary { padding: 0.65rem 1.5rem; font-size: clamp(0.9rem, 1.5vw, 0.95rem); }
+            .services-section { padding: 3rem 1rem; }
+            .service-item { height: 220px; }
+            .service-content h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); }
+            .faq-section { padding: 3rem 1rem; }
+            .faq-title { font-size: clamp(1.6rem, 3vw, 1.8rem); }
+            .faq-subtitle { font-size: clamp(0.9rem, 1.5vw, 1rem); }
+            .faq-question { padding: 1rem 1.2rem; font-size: clamp(0.9rem, 1.5vw, 0.95rem); }
+            .faq-answer p { padding: 0 1.2rem 1rem; font-size: clamp(0.85rem, 1.5vw, 0.9rem); }
+            .contact-card { padding: 1.2rem; }
+            .contact-card h3 { font-size: clamp(1.2rem, 2vw, 1.3rem); }
+            .contact-card > p { font-size: clamp(0.85rem, 1.5vw, 0.9rem); }
+            .method-icon { width: 40px; height: 40px; font-size: 1rem; }
+            .method-info span { font-size: 0.8rem; }
+            .method-info a, .method-info p { font-size: 0.9rem; }
+            .cta-button { padding: 0.7rem 1.2rem; font-size: 0.9rem; }
+            .benefits-highlight { padding: 3rem 0; }
+            .benefit-icon { width: 60px; height: 60px; font-size: 1.6rem; margin-bottom: 1rem; }
+            .benefit-text h3 { font-size: clamp(1.2rem, 1.8vw, 1.3rem); }
+            .benefit-text p { font-size: clamp(0.85rem, 1.5vw, 0.95rem); }
+            .competitive-edge { font-size: 0.85rem; }
+            .image-carousel { height: 300px; }
+            .carousel-caption { padding: 1rem; }
+            .carousel-caption h4 { font-size: clamp(1rem, 1.8vw, 1.2rem); }
+            .carousel-caption p { font-size: clamp(0.85rem, 1.5vw, 0.9rem); }
+        }
+
+        @media (hover: none) {
+            .service-item:hover { transform: none; }
+            .service-item:active { transform: scale(0.98); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop" aria-label="Volver al inicio">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <header class="services-hero" aria-labelledby="services-hero-title">
+        <div class="hero-overlay"></div>
+        <div class="hero-container px-4 px-lg-5 text-center">
+            <h1 id="services-hero-title" class="mb-4">Nuestros Servicios</h1>
+            <p class="hero-lead">Soluciones integrales en seguridad, salud ocupacional y sostenibilidad para tu empresa</p>
+            <a href="#contactModal" class="services-btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="fas fa-clipboard-list me-2" aria-hidden="true"></i> Solicita tu servicio
+            </a>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services-section" aria-labelledby="services-section-title">
+        <div class="section-header text-center">
+            <h2 id="services-section-title">Soluciones <span>QHSEC</span></h2>
+            <p class="section-subtitle text-center">Diseñadas para fortalecer la cultura preventiva y la mejora continua.</p>
+            <div class="divider"></div>
+        </div>
+        <div class="services-grid">
+            <a href="seguridad.html" class="service-item" aria-label="Seguridad en el Trabajo">
+                <div class="service-bg" style="background-image: url('assets/img/services/seguridad-en-el-trabajo.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Seguridad en el Trabajo</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="vigilancia-ocupacional.html" class="service-item" aria-label="Salud y Vigilancia Ocupacional">
+                <div class="service-bg" style="background-image: url('assets/img/services/salud-y-vigilancia-ocupacional.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Salud y Vigilancia Ocupacional</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="medio-ambiente.html" class="service-item" aria-label="Medio Ambiente">
+                <div class="service-bg" style="background-image: url('assets/img/services/medio-ambiente.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Medio Ambiente</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="gestion-itse.html" class="service-item" aria-label="Asesoría y Gestión ITSE">
+                <div class="service-bg" style="background-image: url('assets/img/services/asesoria-y-gestion-itse.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Asesoría y Gestión ITSE</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="evaluacion-pre-itse.html" class="service-item" aria-label="Evaluación Técnica Pre-ITSE">
+                <div class="service-bg" style="background-image: url('assets/img/services/evaluacion-tecnica-pre-itse.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Evaluación Técnica Pre-ITSE</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="medidas-seguridad.html" class="service-item" aria-label="Implementación de Medidas de Seguridad">
+                <div class="service-bg" style="background-image: url('assets/img/services/implementacion-de-medidas-de-seguridad.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Implementación de Medidas de Seguridad</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="capacitacion.html" class="service-item" aria-label="Capacitación al Personal">
+                <div class="service-bg" style="background-image: url('assets/img/services/capacitaciones-al-personal.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Capacitación al Personal</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="monitoreos-ocupacionales.html" class="service-item" aria-label="Monitoreos Ocupacionales">
+                <div class="service-bg" style="background-image: url('assets/img/services/monitoreos-ocupacionales.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Monitoreos Ocupacionales</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <a href="certificacion.html" class="service-item" aria-label="Certificación">
+                <div class="service-bg" style="background-image: url('assets/img/services/certificaciones.jpg');"></div>
+                <div class="service-overlay">
+                    <div class="service-content">
+                        <h3>Certificación</h3>
+                        <div class="service-arrow">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-highlight" id="beneficios" aria-labelledby="benefits-section-title">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 id="benefits-section-title">Beneficios de elegir <span>Nuestros Servicios</span></h2>
+                <p class="section-subtitle text-center">Confía en nuestra experiencia para un entorno seguro, sostenible y conforme.</p>
+                <div class="divider"></div>
+            </div>
+            <div class="benefits-container">
+                <div class="benefits-list">
+                    <div class="benefit-item left-align" data-animate="fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-balance-scale" aria-hidden="true"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Cumplimiento Normativo</h3>
+                            <p>Aseguramos conformidad total con normativas, evitando sanciones.</p>
+                            <span class="competitive-edge">Ventaja Competitiva</span>
+                        </div>
+                        <div class="card-hover"></div>
+                    </div>
+                    <div class="benefit-item left-align" data-animate="fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Reducción de Riesgos</h3>
+                            <p>Minimizamos accidentes con estrategias que protegen a tu equipo.</p>
+                            <span class="competitive-edge">Ventaja Competitiva</span>
+                        </div>
+                        <div class="card-hover"></div>
+                    </div>
+                    <div class="benefit-item left-align" data-animate="fade-in">
+                        <div class="benefit-icon">
+                            <i class="fas fa-leaf" aria-hidden="true"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h3>Sostenibilidad Ambiental</h3>
+                            <p>Promovemos prácticas eco-responsables para un futuro sostenible.</p>
+                            <span class="competitive-edge">Ventaja Competitiva</span>
+                        </div>
+                        <div class="card-hover"></div>
+                    </div>
+                </div>
+                <div class="image-carousel">
+                    <div id="benefitsCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#benefitsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#benefitsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#benefitsCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="assets/img/carousel-item/cumplimientonormativo.jpg" class="carousel-img" alt="Cumplimiento Normativo">
+                                <div class="carousel-caption">
+                                    <h4>Cumplimiento Normativo</h4>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/carousel-item/reduccionderiesgos.jpg" class="carousel-img" alt="Reducción de Riesgos">
+                                <div class="carousel-caption">
+                                    <h4>Reducción de Riesgos</h4>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="assets/img/carousel-item/sostenibilidadamiental.jpg" class="carousel-img" alt="Sostenibilidad Ambiental">
+                                <div class="carousel-caption">
+                                    <h4>Sostenibilidad Ambiental</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#benefitsCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#benefitsCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faqs" aria-labelledby="faq-section-title">
+        <div class="faq-container">
+            <div class="faq-header">
+                <h2 id="faq-section-title" class="faq-title">Preguntas <span class="title-highlight">Frecuentes</span></h2>
+                <p class="faq-subtitle">Resolvemos tus dudas sobre nuestros servicios de consultoría QHSEC</p>
+                <div class="header-divider"></div>
+            </div>
+            <div class="faq-content">
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                            <span>¿Qué incluye una auditoría QHSEC?</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-1">
+                            <p>Nuestras auditorías QHSEC incluyen evaluación exhaustiva de sistemas de gestión, revisión documental, entrevistas al personal, observación de procesos e informe detallado con plan de acción correctiva. Cubrimos todos los aspectos de Calidad, Seguridad, Salud, Medio Ambiente y Cumplimiento normativo.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                            <span>¿Qué normativas cubren sus servicios?</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-2">
+                            <p>Trabajamos con todas las normativas nacionales e internacionales relevantes: ISO 9001, ISO 14001, ISO 45001, OHSAS 18001, regulaciones SUNAFIL, OSINERGMIN, Ley 29783 de SST, reglamentos sectoriales de producción y medio ambiente, y estándares específicos de la industria minera, construcción y energía.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                            <span>¿Dan acompañamiento en fiscalizaciones SUNAFIL/ITSE?</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-3">
+                            <p>Sí, ofrecemos acompañamiento especializado durante fiscalizaciones. Nuestros expertos te asistirán antes, durante y después del proceso de fiscalización, preparando documentación, realizando simulacros y representando a tu empresa durante la inspección para garantizar el mejor resultado posible.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                            <span>¿Trabajan con empresas de cualquier sector?</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-4">
+                            <p>Contamos con experiencia en múltiples sectores industriales: construcción, minería, manufactura, energía, hidrocarburos, transporte, logística y sector servicios. Nuestra metodología se adapta a las particularidades de cada industria, garantizando soluciones efectivas y específicas para cada contexto.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+                            <span>¿Qué plazo requiere la implementación de un sistema QHSEC?</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="faq-answer" id="faq-answer-5">
+                            <p>El plazo varía según el tamaño de la organización, complejidad de procesos y nivel de madurez existente. Generalmente, proyectos de implementación completa oscilan entre 3 y 9 meses. Ofrecemos planes por fases con hitos definidos para que puedas ver avances desde el primer mes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-contact">
+                    <div class="contact-card">
+                        <h3>¿No encontraste tu respuesta?</h3>
+                        <p>Nuestros especialistas están listos para resolver tus consultas específicas</p>
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                                </div>
+                                <div class="method-info">
+                                    <span>Escríbenos a</span>
+                                    <a href="mailto:comercialqhsec@gmail.com">comercialqhsec@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                                </div>
+                                <div class="method-info">
+                                    <span>Llámanos al</span>
+                                    <a href="tel:+51941722496">+51 941 722 496</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <div class="method-icon">
+                                    <i class="fas fa-clock" aria-hidden="true"></i>
+                                </div>
+                                <div class="method-info">
+                                    <span>Horario de atención</span>
+                                    <p>Lun-Vie: 8:30 am - 6:00 pm</p>
+                                    <p>Sábado: 9:00 am - 1:00 pm</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="contacto.html" class="cta-button">Contáctanos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="contactModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- GSAP and ScrollTrigger -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+                    const nav = document.querySelector('.navbar#mainNav');
+                    if (nav) {
+                        const handleScroll = () => {
+                            if (window.scrollY > 50) {
+                                nav.classList.add('scrolled');
+                            } else {
+                                nav.classList.remove('scrolled');
+                            }
+                        };
+                        const throttle = (func, limit) => {
+                            let inThrottle;
+                            return (...args) => {
+                                if (!inThrottle) {
+                                    func(...args);
+                                    inThrottle = true;
+                                    setTimeout(() => inThrottle = false, limit);
+                                }
+                            };
+                        };
+                        window.addEventListener('scroll', throttle(handleScroll, 100));
+                    }
+                    
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href')?.split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Service Items Image Preload
+            const serviceItems = document.querySelectorAll('.service-item');
+            serviceItems.forEach(item => {
+                const bgDiv = item.querySelector('.service-bg');
+                const originalBg = bgDiv.style.backgroundImage;
+                bgDiv.style.backgroundImage = 'none';
+                const img = new Image();
+                img.src = originalBg.replace(/url\(["']?(.*?)["']?\)/, '$1');
+                img.onload = () => {
+                    bgDiv.style.backgroundImage = originalBg;
+                    bgDiv.style.opacity = '1';
+                };
+            });
+
+            // Touch Effect for Service Items
+            if ('ontouchstart' in window) {
+                serviceItems.forEach(item => {
+                    item.addEventListener('touchstart', () => item.classList.add('active'));
+                    item.addEventListener('touchend', () => item.classList.remove('active'));
+                });
+            }
+
+            // GSAP Animations
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                gsap.from('.animate-section', {
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: '.animate-section',
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+                gsap.utils.toArray('.animate-card').forEach((card, i) => {
+                    gsap.from(card, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.8,
+                        delay: i * 0.15,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none'
+                        }
+                    });
+                });
+            }
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    item.classList.toggle('active');
+                    question.setAttribute('aria-expanded', !isActive);
+                });
+                question.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        question.click();
+                    }
+                });
+            });
+            if (faqItems.length > 0) {
+                faqItems[0].classList.add('active');
+                faqItems[0].querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+            }
+
+            // Benefits Animation
+            const benefits = document.querySelectorAll('.benefit-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, { threshold: 0.2 });
+            benefits.forEach(benefit => observer.observe(benefit));
+
+            // Carousel Animation
+            const carousel = document.getElementById('benefitsCarousel');
+            if (carousel) {
+                carousel.addEventListener('slide.bs.carousel', (e) => {
+                    const nextImage = e.relatedTarget.querySelector('.carousel-img');
+                    const nextCaption = e.relatedTarget.querySelector('.carousel-caption');
+                    nextImage.style.transform = 'scale(1.1)';
+                    nextCaption.style.opacity = '0';
+                    nextCaption.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        nextImage.style.transform = 'scale(1)';
+                        nextImage.style.transition = 'transform 0.8s ease';
+                        nextCaption.style.opacity = '1';
+                        nextCaption.style.transform = 'translateY(0)';
+                        nextCaption.style.transition = 'all 0.5s ease 0.5s';
+                    }, 50);
+                });
+            }
+
+            // Modal Content Loading
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            const modalContent = document.getElementById('contactModalContent');
+                            modalContent.innerHTML = html;
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'index.php';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+        });
+    </script>
+    <script src="whatsapp-chat.js"></script>
+</body>
+</html>

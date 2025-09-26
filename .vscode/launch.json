@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch PHP Server and Open in Chrome",
+            "type": "php",
+            "request": "launch",
+            "noDebug": false,
+            "runtimeArgs": [
+                "-S",
+                "localhost:8000",
+                "-t",
+                "c:\\xampp\\htdocs\\paggestion"
+            ],
+            "cwd": "c:\\xampp\\htdocs\\paggestion",
+            "serverReadyAction": {
+                "action": "openExternally",
+                "uri": "http://localhost:8000/index.php"
+            }
+        }
+    ]
+}

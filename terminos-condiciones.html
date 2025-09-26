@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones - Gestión QHSEC</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+:root {
+    --primary: #454394;
+    --primary-light: #6a68a9;
+    --primary-dark: #343276;
+    --secondary: #8cc053;
+    --secondary-light: #e9f5dc;
+    --accent: #f8f9fa;
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --card-shadow: 0 20px 40px rgba(69, 67, 148, 0.12);
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --navbar-height: 80px;
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #7aab47 100%);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.8;
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Header Section */
+.terms-header {
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 0 5rem;
+    margin-top: var(--navbar-height);
+    color: var(--light);
+    background: linear-gradient(
+        135deg, 
+        var(--primary-dark) 0%, 
+        var(--primary) 50%, 
+        var(--primary-light) 100%
+    );
+    z-index: 0;
+}
+
+.terms-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('assets/img/ty.jpg') no-repeat center center/cover;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.terms-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    text-align: left;
+}
+
+.terms-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.terms-subtitle {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    max-width: 700px;
+    margin-right: auto;
+    text-align: left;
+}
+
+/* Premium Content Section */
+.terms-content {
+    padding: 5rem 0;
+    background: transparent;
+    position: relative;
+}
+
+.terms-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: #ffffff;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+.terms-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 4rem;
+    margin-top: -80px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.terms-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+.last-updated {
+    display: inline-flex;
+    align-items: center;
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 15px rgba(69, 67, 148, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+/* Premium Sections */
+.terms-section {
+    margin-bottom: 4rem;
+    padding: 2.5rem;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(69, 67, 148, 0.08);
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 120px;
+    transition: var(--transition);
+}
+
+.terms-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.terms-section:hover::before {
+    opacity: 1;
+}
+
+.terms-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(69, 67, 148, 0.25);
+}
+
+.section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-content {
+    padding-left: 0;
+}
+
+.section-content p {
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+}
+
+.info-list li {
+    margin-bottom: 1rem;
+    padding-left: 2.5rem;
+    position: relative;
+    font-size: 1.05rem;
+}
+
+.info-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--secondary);
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, var(--secondary-light) 0%, #f1f8e9 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border-left: 5px solid var(--secondary);
+    position: relative;
+    overflow: hidden;
+}
+
+.highlight-box::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='%238cc053' fill-opacity='0.1' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+    opacity: 0.3;
+}
+
+.highlight-box p {
+    margin: 0;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.highlight-box strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.info-box {
+    background: linear-gradient(135deg, rgba(69, 67, 148, 0.05) 0%, rgba(140, 192, 83, 0.05) 100%);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.info-box h4 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.info-box a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.info-box a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+/* Contact Methods */
+.contact-method {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(69, 67, 148, 0.2);
+}
+
+.contact-details {
+    flex-grow: 1;
+}
+
+.contact-details a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.contact-details a:hover {
+    color: var(--secondary);
+    text-decoration: underline;
+}
+
+/* Subsection Styling */
+.subsection {
+    margin: 1.5rem 0;
+}
+
+.subsection h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+}
+
+.subsection h3::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--secondary);
+    border-radius: 50%;
+    margin-right: 0.8rem;
+}
+
+/* Floating Navigation for Mobile */
+.floating-nav {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+    display: none;
+}
+
+.floating-nav-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 30px rgba(69, 67, 148, 0.3);
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.floating-nav-btn:hover {
+    transform: translateY(-5px) rotate(90deg);
+    box-shadow: 0 15px 40px rgba(69, 67, 148, 0.4);
+}
+
+.floating-nav-content {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    background: white;
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    display: none;
+    min-width: 250px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.floating-nav.open .floating-nav-content {
+    display: block;
+    animation: fadeInUp 0.3s ease;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    margin-bottom: 0.5rem;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    background: rgba(69, 67, 148, 0.05);
+    color: var(--primary);
+}
+
+.nav-links a i {
+    margin-right: 0.8rem;
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    color: var(--primary-light);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+/* Animation for Section Appearance */
+.terms-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.terms-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Botón flotante para subir */
+.scroll-to-top {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #8cc053;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+    transition: var(--transition);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.scroll-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background-color: var(--secondary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .terms-container {
+        padding: 3rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .terms-container {
+        padding: 2.5rem;
+        margin-top: -70px;
+    }
+    
+    .floating-nav {
+        display: block;
+    }
+    
+    .terms-title {
+        font-size: 2.8rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-number {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .terms-header {
+        padding: 6rem 0 4rem;
+        text-align: center;
+    }
+    
+    .header-content {
+        text-align: center;
+        margin: 0 auto;
+    }
+    
+    .terms-title {
+        font-size: 2.2rem;
+    }
+    
+    .terms-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .terms-container {
+        padding: 2rem;
+        margin-top: -60px;
+        border-radius: 20px;
+    }
+    
+    .terms-section {
+        padding: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .highlight-box, .info-box {
+        padding: 1.5rem;
+    }
+    
+    .contact-method {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .terms-container {
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin-top: -50px;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+    
+    .terms-section {
+        padding: 1.25rem;
+    }
+    
+    .info-list li {
+        padding-left: 1.75rem;
+    }
+    
+    .terms-title {
+        font-size: 2rem;
+    }
+    
+    .last-updated {
+        font-size: 0.85rem;
+        padding: 0.6rem 1.2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .floating-nav {
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+    
+    .floating-nav-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .floating-nav-content {
+        min-width: 220px;
+        max-height: 350px;
+    }
+    
+    .subsection h3 {
+        font-size: 1.2rem;
+    }
+    
+    .highlight-box, .info-box {
+        padding: 1.25rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Section -->
+    <section class="terms-header">
+        <div class="container">
+            <div class="header-content">         
+                <h1 class="terms-title">Términos y Condiciones</h1>
+                <p class="terms-subtitle">Al utilizar nuestros servicios, aceptas los siguientes términos y condiciones que rigen la relación entre tú y Gestión QHSEC.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="terms-content">
+        <div class="container">
+            <div class="terms-container">
+                <div class="last-updated">
+                    <i class="fas fa-calendar-alt me-2"></i>Última actualización: Septiembre 2025
+                </div>
+
+                <!-- Section 1 -->
+                <div id="section1" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">1</span>
+                        <h2 class="section-title">Aceptación de los términos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Al acceder y utilizar este sitio web de Gestión QHSEC, el usuario reconoce que ha leído, entendido y aceptado los presentes Términos y Condiciones. En caso de no estar de acuerdo, deberá abstenirse de usar la página.</p>
+                        <p>El uso continuado del sitio web después de cualquier modificación en estos términos constituye la aceptación de dichos cambios.</p>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div id="section2" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">2</span>
+                        <h2 class="section-title">Objeto del sitio web</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>El sitio tiene como finalidad brindar información sobre los servicios de consultoría especializada de Gestión QHSEC en las áreas de:</p>
+                        <ul class="info-list">
+                            <li>Gestión de Calidad (Quality)</li>
+                            <li>Seguridad y Salud en el Trabajo (Health & Safety)</li>
+                            <li>Medio Ambiente (Environment)</li>
+                            <li>Cumplimiento Normativo (Compliance)</li>
+                        </ul>
+                        <p>Adicionalmente, el sitio web permite a los usuarios contactar a la empresa mediante formularios en los que se recopilan datos básicos de identificación y contacto para:</p>
+                        <ul class="info-list">
+                            <li>Solicitud de cotizaciones y propuestas</li>
+                            <li>Consultas técnicas especializadas</li>
+                            <li>Solicitud de información sobre servicios</li>
+                            <li>Programación de auditorías y evaluaciones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div id="section3" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">3</span>
+                        <h2 class="section-title">Datos proporcionados por el usuario</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Para el uso de formularios de contacto o registro, el usuario se compromete a proporcionar datos verídicos, completos y actualizados. Los datos solicitados pueden incluir:</p>
+                        <ul class="info-list">
+                            <li>RUC o Documento de Identidad</li>
+                            <li>Nombres y apellidos completos</li>
+                            <li>Teléfono de contacto</li>
+                            <li>Correo electrónico corporativo</li>
+                            <li>Nombre de la empresa o organización</li>
+                            <li>Cargo o posición dentro de la organización</li>
+                            <li>Información específica relacionada con los servicios solicitados</li>
+                        </ul>
+                        <div class="highlight-box">
+                            <p><strong>Responsabilidad del usuario:</strong> El usuario es el único responsable de la veracidad y exactitud de la información entregada. Gestión QHSEC se reserva el derecho de verificar la información proporcionada cuando sea necesario.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div id="section4" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">4</span>
+                        <h2 class="section-title">Protección de datos personales</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Los datos personales proporcionados serán tratados conforme a lo dispuesto en la Ley N.° 29733 – Ley de Protección de Datos Personales y su reglamento aprobado por el Decreto Supremo N.° 003-2013-JUS.</p>
+                        <p>El tratamiento de datos se realizará para las siguientes finalidades:</p>
+                        <ul class="info-list">
+                            <li>Gestión de consultas y solicitudes de información</li>
+                            <li>Prestación de servicios de consultoría especializada</li>
+                            <li>Envío de información técnica y normativa relevante</li>
+                            <li>Gestión comercial y administrativa de los servicios contratados</li>
+                            <li>Cumplimiento de obligaciones legales y regulatorias</li>
+                        </ul>
+                        <div class="info-box">
+                            <h4>Para más información sobre el tratamiento de datos</h4>
+                            <p>Consulte nuestra <a href="politicas-privacidad.html">Política de Privacidad</a> completa donde detallamos cómo protegemos su información y cómo puede ejercer sus derechos ARCO (Acceso, Rectificación, Cancelación y Oposición).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div id="section5" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">5</span>
+                        <h2 class="section-title">Uso adecuado del sitio web</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>El usuario se compromete a utilizar el sitio web de manera responsable y conforme a la legalidad. En particular, se obliga a:</p>
+                        
+                        <div class="subsection">
+                            <h3>5.1 Usos prohibidos</h3>
+                            <ul class="info-list">
+                                <li>No utilizar el sitio web para fines ilícitos o contrarios a la normativa vigente</li>
+                                <li>No difundir contenidos ofensivos, falsos, difamatorios o que afecten derechos de terceros</li>
+                                <li>No realizar acciones que puedan dañar, sobrecargar o deteriorar el funcionamiento del sitio</li>
+                                <li>No intentar acceder a áreas restringidas del sistema o realizar actividades de hacking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>5.2 Conducta esperada</h3>
+                            <ul class="info-list">
+                                <li>Utilizar el sitio web únicamente para los fines previstos</li>
+                                <li>Proporcionar información veraz y completa en los formularios</li>
+                                <li>Respetar los derechos de propiedad intelectual de los contenidos</li>
+                                <li>Notificar cualquier malfuncionamiento o contenido inapropiado</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <p><strong>Consecuencias del incumplimiento:</strong> El incumplimiento de estas obligaciones puede dar lugar a la restricción o terminación del acceso al sitio web, sin perjuicio de las acciones legales que puedan corresponder.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6 -->
+                <div id="section6" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">6</span>
+                        <h2 class="section-title">Propiedad intelectual</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Todos los contenidos de este sitio web, incluyendo pero no limitado a:</p>
+                        <ul class="info-list">
+                            <li>Textos, artículos técnicos y documentación</li>
+                            <li>Imágenes, gráficos y material audiovisual</li>
+                            <li>Logotipos, marcas y elementos distintivos</li>
+                            <li>Diseños, interfaces y esquemas de color</li>
+                            <li>Documentos, manuales y materiales formativos</li>
+                            <li>Software, código fuente y aplicaciones</li>
+                        </ul>
+                        <p>son propiedad exclusiva de Gestión QHSEC o de sus licenciantes y están protegidos por las normas de propiedad intelectual peruanas e internacionales.</p>
+                        
+                        <div class="subsection">
+                            <h3>6.1 Restricciones de uso</h3>
+                            <p>Queda estrictamente prohibida la reproducción, distribución, modificación, transformación, comunicación pública o cualquier otra forma de explotación de los contenidos sin autorización previa y por escrito de Gestión QHSEC.</p>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>6.2 Excepciones</h3>
+                            <p>Se permite el uso personal y no comercial de los contenidos para consulta individual, siempre que se mantengan los avisos de propiedad intelectual y no se modifiquen los materiales.</p>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <p><strong>Infracciones:</strong> Cualquier uso no autorizado será considerado una infracción de los derechos de propiedad intelectual y será perseguido conforme a la legislación aplicable.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7 -->
+                <div id="section7" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">7</span>
+                        <h2 class="section-title">Responsabilidad</h2>
+                    </div>
+                    <div class="section-content">
+                        
+                        <div class="subsection">
+                            <h3>7.1 Limitación de responsabilidad</h3>
+                            <p>Gestión QHSEC no se responsabiliza por:</p>
+                            <ul class="info-list">
+                                <li>El mal uso que los usuarios puedan hacer de la información publicada en el sitio</li>
+                                <li>Decisiones tomadas basándose en el contenido del sitio web</li>
+                                <li>Fallas técnicas, interrupciones del servicio o daños derivados del uso del sitio web</li>
+                                <li>Contenidos enlazados desde sitios web de terceros</li>
+                                <li>Daños o perjuicios resultantes de ataques informáticos o viruses</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>7.2 Disponibilidad del servicio</h3>
+                            <p>Gestión QHSEC se reserva el derecho de interrumpir temporalmente el acceso al sitio web por motivos de mantenimiento, actualización o mejora, sin que ello genere responsabilidad alguna.</p>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>7.3 Exactitud de la información</h3>
+                            <p>Aunque nos esforzamos por proporcionar información precisa y actualizada, no garantizamos la exactitud, integridad o actualidad de todos los contenidos del sitio web.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 8 -->
+                <div id="section8" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">8</span>
+                        <h2 class="section-title">Enlaces a terceros</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>El sitio web puede contener enlaces hacia otras páginas web de terceros. Estos enlaces se proporcionan únicamente para conveniencia del usuario.</p>
+                        
+                        <div class="subsection">
+                            <h3>8.1 Responsabilidad sobre enlaces externos</h3>
+                            <p>Gestión QHSEC:</p>
+                            <ul class="info-list">
+                                <li>No controla ni respalda los contenidos de los sitios web enlazados</li>
+                                <li>No se responsabiliza por las políticas de privacidad de dichos sitios externos</li>
+                                <li>No garantiza la disponibilidad, exactitud o legalidad de los contenidos enlazados</li>
+                                <li>No asume responsabilidad por cualquier daño o perjuicio derivado del uso de sitios enlazados</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>8.2 Recomendación</h3>
+                            <p>Se recomienda a los usuarios revisar los términos y condiciones y políticas de privacidad de cualquier sitio web al que accedan mediante enlaces desde nuestro sitio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 9 -->
+                <div id="section9" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">9</span>
+                        <h2 class="section-title">Modificaciones</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Gestión QHSEC se reserva el derecho de modificar en cualquier momento los presentes Términos y Condiciones para adaptarlos a cambios legislativos, técnicos o comerciales.</p>
+                        
+                        <div class="subsection">
+                            <h3>9.1 Notificación de cambios</h3>
+                            <p>Las modificaciones serán publicadas en esta página con la fecha de última actualización. En caso de cambios sustanciales, se podrá notificar adicionalmente mediante:</p>
+                            <ul class="info-list">
+                                <li>Comunicación por correo electrónico a usuarios registrados</li>
+                                <li>Avisos destacados en el sitio web</li>
+                                <li>Notificaciones push para usuarios suscritos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>9.2 Vigencia de los cambios</h3>
+                            <p>El uso continuado del sitio web después de la publicación de modificaciones implica la aceptación de los nuevos Términos y Condiciones.</p>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <p><strong>Derecho de rechazo:</strong> Si no está de acuerdo con las modificaciones, deberá dejar de utilizar el sitio web y solicitar la baja de cualquier servicio asociado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 10 -->
+                <div id="section10" class="terms-section">
+                    <div class="section-header">
+                        <span class="section-number">10</span>
+                        <h2 class="section-title">Ley aplicable y jurisdicción</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Estos Términos y Condiciones se rigen por la legislación peruana, específicamente por:</p>
+                        <ul class="info-list">
+                            <li>El Código Civil peruano</li>
+                            <li>La Ley de Protección al Consumidor (Ley N° 29571)</li>
+                            <li>La Ley de Protección de Datos Personales (Ley N° 29733)</li>
+                            <li>La Ley de Propiedad Industrial (Decreto Legislativo N° 1075)</li>
+                            <li>Otra legislación aplicable al comercio electrónico y servicios digitales</li>
+                        </ul>
+                        
+                        <div class="subsection">
+                            <h3>10.1 Resolución de controversias</h3>
+                            <p>Ante cualquier controversia derivada de la interpretación o ejecución de estos Términos y Condiciones, las partes se someten a la jurisdicción de los tribunales competentes de la ciudad de Lima, Perú.</p>
+                        </div>
+                        
+                        <div class="subsection">
+                            <h3>10.2 Métodos alternativos</h3>
+                            <p>Se alienta a las partes a resolver cualquier disputa mediante negociación directa o mediación antes de acudir a la vía judicial.</p>
+                        </div>
+                        
+                        <div class="info-box">
+                            <h4>Contacto para consultas sobre estos términos</h4>
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <strong>Correo electrónico:</strong> <a href="mailto:comercialqhsec@gmail.com">comercialqhsec@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <strong>Teléfono:</strong> <a href="tel:+51941722496">+51 941 722 496</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <strong>Dirección:</strong> Av. Malachowski 218, San Borja, Lima, Perú
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="whatsapp-chat.js"></script>
+    <script>
+        // Activate navigation based on scroll position
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            const sections = document.querySelectorAll('.terms-section');
+            const floatingNavBtn = document.querySelector('.floating-nav-btn');
+            const floatingNav = document.querySelector('.floating-nav');
+            
+            // Make sections visible with animation
+            setTimeout(() => {
+                sections.forEach(section => {
+                    section.classList.add('visible');
+                });
+            }, 100);
+            
+            // Toggle floating navigation
+            if (floatingNavBtn) {
+                floatingNavBtn.addEventListener('click', function() {
+                    floatingNav.classList.toggle('open');
+                });
+            }
+            
+            // Close floating nav when clicking outside - CORREGIDO
+            document.addEventListener('click', function(e) {
+                if (floatingNav && !floatingNav.contains(e.target) && floatingNav.classList.contains('open')) {
+                    floatingNav.classList.remove('open');
+                }
+            });
+            
+            // Smooth scroll for navigation links
+            const navLinks = document.querySelectorAll('.floating-nav-content a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Close floating nav on mobile
+                    if (window.innerWidth < 992) {
+                        floatingNav.classList.remove('open');
+                    }
+                });
+            });
+        });
+
+        // Script para cargar navbar y footer
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cargar Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML =
+                        '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Cargar Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML =
+                        '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+        });
+    </script>
+</body>
+</html>

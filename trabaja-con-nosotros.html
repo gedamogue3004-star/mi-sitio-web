@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabaja con Nosotros - Gestión QHSEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --light: #ffffff;
+            --dark: #1a1a1a;
+            --text: #333333;
+            --text-light: #6c757d;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --navbar-height: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--gray-100);
+        }
+
+        /* Header Section */
+        .work-header {
+               position: relative;
+    overflow: hidden;
+    padding: 7rem 0 4rem;
+    margin-top: var(--navbar-height); /* 👈 evita que lo tape el navbar */
+    color: var(--light);
+    background: linear-gradient(
+        135deg, 
+        var(--primary-dark) 0%, 
+        var(--primary) 50%, 
+        var(--primary-light) 100%
+    );
+        }
+
+        .work-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('assets/img/tb-nosostros.jpg') no-repeat center center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .work-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .work-subtitle {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        /* Content Section */
+        .work-content {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+
+        .work-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .intro-section {
+            margin-bottom: 3rem;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-card {
+            background: var(--gray-100);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefit-card h3 i {
+            margin-right: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .benefit-card p {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .value-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .value-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Form Styles */
+        .application-form {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .form-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-section h3 i {
+            margin-right: 0.75rem;
+            color: var(--secondary);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select, .form-textarea {
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.25rem rgba(140, 192, 83, 0.25);
+        }
+
+        .required-field::after {
+            content: '*';
+            color: var(--danger);
+            margin-left: 3px;
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .btn-submit {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            color: var(--light);
+            padding: 0.875rem 2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-dark);
+            border-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== ACCIONES/BOTONES ===== */
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--gq-secondary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: var(--gq-transition);
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.2);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--gq-secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.3);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(140, 192, 83, 0.25);
+        }
+
+        .gq-navbar__btn-pulse {
+            animation: gq-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes gq-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+        /* ===== MENÚ COLAPSABLE (MÓVIL) ===== */
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler {
+                display: block;
+            }
+
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--gq-nav-bg);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: var(--gq-nav-shadow);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            .gq-navbar__collapse.gq-show {
+                display: flex;
+            }
+
+            .gq-navbar__nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+
+            .gq-navbar__nav-link {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+
+            .gq-navbar__actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-left: 0;
+                padding-top: 1rem;
+                width: 100%;
+            }
+
+            .gq-navbar__btn-contact {
+                width: 100%;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .gq-navbar__logo-img {
+                height: 50px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .gq-navbar__logo-img {
+                height: 45px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .gq-navbar__btn-contact {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .gq-navbar__toggler-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Success Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .modal-header {
+            background: #ffff;
+            color: var(--light);
+            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--primary-light);
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 1.5rem;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767.98px) {
+            .work-header {
+                padding: 4rem 0 2rem;
+            }
+            
+            .work-title {
+                font-size: 2.2rem;
+            }
+            
+            .work-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .work-content {
+                padding: 3rem 0;
+            }
+            
+            .application-form {
+                padding: 2rem;
+            }
+            
+            .benefits-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .work-title {
+                font-size: 1.8rem;
+            }
+            
+            .application-form {
+                padding: 1.5rem;
+            }
+            
+            .form-section h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Section -->
+    <section class="work-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="work-title" style="color: white;">Trabaja con Nosotros</h1>
+                <p class="work-subtitle">En Gestión QHSEC creemos que las personas son el motor que impulsa nuestro crecimiento y éxito. Únete a nuestro equipo y forma parte de un entorno laboral inspirador.</p>
+            </div>
+        </div>
+    </section>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventajas Exclusivas - QHSEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #454394;
+            --secondary: #8cc053;
+            --accent: #6a9c3f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #6c757d;
+            --gradient-primary: linear-gradient(135deg, #454394 0%, #343276 100%);
+            --gradient-secondary: linear-gradient(135deg, #8cc053 0%, #6a9c3f 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .work-benefits {
+            position: relative;
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            overflow: hidden;
+        }
+        
+        .work-benefits::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='5' fill='%238cc053' fill-opacity='0.05'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23454394' fill-opacity='0.05'/%3E%3Ccircle cx='80' cy='80' r='4' fill='%238cc053' fill-opacity='0.05'/%3E%3Ccircle cx='30' cy='70' r='2' fill='%23454394' fill-opacity='0.05'/%3E%3Ccircle cx='70' cy='30' r='3' fill='%238cc053' fill-opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .work-container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            text-align: left;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(69, 67, 148, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(69, 67, 148, 0.08);
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--gradient-secondary);
+            transition: height 0.5s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(69, 67, 148, 0.15);
+        }
+        
+        .benefit-card:hover::before {
+            height: 100%;
+        }
+        
+        .benefit-card-header {
+            display: flex;
+            align-items: center; /* Align items horizontally */
+            margin-bottom: 1.5rem;
+        }
+        
+        .benefit-icon {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            background: rgba(140, 192, 83, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-right: 1rem;
+        }
+        
+        .benefit-card:hover .benefit-icon {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .benefit-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s ease;
+            margin: 0;
+            line-height: 1.3;
+            display: flex;
+            align-items: center; /* Ensure vertical centering */
+        }
+        
+        .benefit-card:hover .benefit-title {
+            color: var(--secondary);
+        }
+        
+        .benefit-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .benefit-text {
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin: 0;
+            flex-grow: 1;
+        }
+        
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+            z-index: 1;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .circle-1 {
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+        
+        .circle-2 {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            bottom: 20%;
+            right: 7%;
+            animation-delay: 2s;
+            animation-duration: 18s;
+        }
+        
+        .circle-3 {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            top: 40%;
+            right: 15%;
+            animation-delay: 4s;
+            animation-duration: 12s;
+        }
+        
+        .circle-4 {
+            width: 90px;
+            height: 90px;
+            background: var(--primary);
+            bottom: 30%;
+            left: 10%;
+            animation-delay: 1s;
+            animation-duration: 20s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            33% {
+                transform: translateY(-15px) rotate(5deg) scale(1.05);
+            }
+            66% {
+                transform: translateY(10px) rotate(-5deg) scale(0.95);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+        }
+        
+        @media (max-width: 1199px) {
+            .benefits-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            
+            .circle-1, .circle-2, .circle-3, .circle-4 {
+                opacity: 0.05;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            .work-benefits {
+                padding: 5rem 0;
+                text-align: left;
+            }
+            
+            .section-title {
+                font-size: 2.4rem;
+                text-align: left;
+            }
+            
+            .benefit-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .benefit-title {
+                font-size: 1.3rem;
+            }
+            
+            .benefit-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+            
+            .benefit-text {
+                font-size: 1rem;
+            }
+            
+            .circle-1, .circle-2, .circle-3, .circle-4 {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section-title {
+                font-size: 2.2rem;
+                text-align: left;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+                gap: 1.5rem;
+            }
+            
+            .benefit-card {
+                padding: 1.8rem 1.5rem;
+            }
+            
+            .benefit-card-header {
+                flex-direction: row;
+                align-items: center;
+                text-align: left;
+                margin-bottom: 1.2rem;
+            }
+            
+            .benefit-icon {
+                margin-right: 1rem;
+                margin-bottom: 0;
+            }
+            
+            .benefit-title {
+                padding-top: 0;
+            }
+            
+            .benefit-text {
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 575px) {
+            .work-benefits {
+                padding: 4rem 0;
+                text-align: left;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="work-benefits">
+        <div class="container work-container">
+            <h2 class="section-title">Ventajas Exclusivas de unirte a nosotros</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="benefit-title">Programa de Fortalecimiento</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Capacitaciones continuas para impulsar tu crecimiento profesional y desarrollo de habilidades especializadas.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3 class="benefit-title">Compensación Justa y Equitativa</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Ofrecemos remuneraciones justas y superiores al promedio del mercado, con revisiones periódicas.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3 class="benefit-title">Seguro de Salud Integral</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Acceso a cobertura médica completa para tu tranquilidad y la de tu familia, incluyendo dental y visual.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="benefit-title">Flexibilidad que se Ajusta a Ti</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Horarios flexibles y modalidad híbrida para equilibrar tu vida personal y profesional de manera óptima.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="benefit-title">Flexibilidad por Estudios</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Adaptamos tus horarios para que continúes tu formación académica sin sacrificar tu desarrollo profesional.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="benefit-title">Capacitación y Desarrollo</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Apoyo en cursos, talleres y estudios superiores para potenciar tu carrera con inversión en tu crecimiento.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="benefit-title">Ambiente Laboral Inspirador</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Un espacio que fomenta la creatividad, el respeto y el trabajo en equipo con liderazgo transformacional.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="benefit-title">Reconocimiento y Recompensas</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Programas de reconocimiento y premios por tus logros, con incentivos por desempeño excepcional.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-card-header">
+                        <div class="benefit-icon">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="benefit-title">Celebraciones Especiales</h3>
+                    </div>
+                    <div class="benefit-content">
+                        <p class="benefit-text">Valoramos cada momento importante de nuestros colaboradores con eventos y reconocimientos especiales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const benefitCards = document.querySelectorAll('.benefit-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            benefitCards.forEach((card) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Valores - QHSEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #454394;
+            --secondary: #8cc053;
+            --accent: #6a9c3f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #6c757d;
+            --gradient-primary: linear-gradient(135deg, #454394 0%, #343276 100%);
+            --gradient-secondary: linear-gradient(135deg, #8cc053 0%, #6a9c3f 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Values Section - Premium Design */
+        .work-values {
+            position: relative;
+            padding: 8rem 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        
+        .work-values::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(69, 67, 148, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(140, 192, 83, 0.03) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .work-container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            text-align: left;
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+        
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            line-height: 1.7;
+        }
+        
+        /* Enhanced Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 15px 40px rgba(69, 67, 148, 0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(69, 67, 148, 0.05);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gradient-primary);
+            opacity: 0.03;
+            transition: height 0.6s ease;
+            z-index: -1;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 25px 60px rgba(69, 67, 148, 0.15);
+        }
+        
+        .value-card:hover::before {
+            height: 100%;
+        }
+        
+        .value-icon-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .value-icon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            border-radius: 50%;
+            opacity: 0.1;
+            transition: all 0.5s ease;
+        }
+        
+        .value-card:hover .value-icon-bg {
+            opacity: 0.15;
+            transform: scale(1.1);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+        
+        .value-card:hover .value-icon {
+            color: var(--secondary);
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .value-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .value-card:hover h3 {
+            color: var(--secondary);
+        }
+        
+        .value-card p {
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            z-index: 1;
+            animation: float-element 20s ease-in-out infinite;
+        }
+        
+        .element-1 {
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .element-2 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            bottom: 20%;
+            right: 5%;
+            animation-delay: 3s;
+            animation-duration: 25s;
+        }
+        
+        .element-3 {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            top: 40%;
+            right: 12%;
+            animation-delay: 6s;
+            animation-duration: 18s;
+        }
+        
+        .element-4 {
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            bottom: 30%;
+            left: 8%;
+            animation-delay: 2s;
+            animation-duration: 22s;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes float-element {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg) scale(1.05);
+            }
+            50% {
+                transform: translateY(10px) rotate(-5deg) scale(0.95);
+            }
+            75% {
+                transform: translateY(-10px) rotate(3deg) scale(1.02);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+        }
+        
+        /* Decorative Elements */
+        .decorative-dots {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-image: radial-gradient(var(--primary) 2px, transparent 2px);
+            background-size: 20px 20px;
+            opacity: 0.03;
+            z-index: 0;
+        }
+        
+        .dots-1 {
+            top: 10%;
+            right: 10%;
+        }
+        
+        .dots-2 {
+            bottom: 15%;
+            left: 8%;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1199px) {
+            .values-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+            
+            .element-1, .element-2, .element-3, .element-4 {
+                opacity: 0.03;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            .work-values {
+                padding: 6rem 0;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+            
+            .value-card {
+                padding: 2.5rem 2rem;
+            }
+            
+            .value-icon-container {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .value-icon {
+                font-size: 2.2rem;
+            }
+            
+            .element-1, .element-2, .element-3, .element-4 {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .section-title {
+                font-size: 2.4rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 3rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+                gap: 1.8rem;
+            }
+            
+            .value-card {
+                padding: 2.2rem 1.8rem;
+            }
+            
+            .value-icon-container {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 1.8rem;
+            }
+            
+            .value-icon {
+                font-size: 2rem;
+            }
+            
+            .value-card h3 {
+                font-size: 1.4rem;
+            }
+            
+            .value-card p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 575px) {
+            .work-values {
+                padding: 5rem 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+            
+            .value-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .value-icon-container {
+                width: 70px;
+                height: 70px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .value-icon {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Values Section -->
+    <section class="work-values">
+        
+        <div class="container work-container">
+            <h2 class="section-title">Nuestros Valores Fundamentales</h2>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-shield-alt value-icon"></i>
+                    </div>
+                    <h3>Integridad</h3>
+                    <p>Actuamos con ética, transparencia y responsabilidad en cada una de nuestras acciones y decisiones.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-handshake value-icon"></i>
+                    </div>
+                    <h3>Honestidad</h3>
+                    <p>Fortalecemos vínculos duraderos basados en la confianza mutua, el respeto y la comunicación transparente.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-hands-helping value-icon"></i>
+                    </div>
+                    <h3>Compromiso</h3>
+                    <p>Priorizamos la seguridad, la salud y el bienestar laboral como pilares fundamentales de nuestra operación.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-medal value-icon"></i>
+                    </div>
+                    <h3>Excelencia</h3>
+                    <p>Ofrecemos servicios con la más alta calidad, impulsados por la innovación y la mejora continua.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-leaf value-icon"></i>
+                    </div>
+                    <h3>Sostenibilidad</h3>
+                    <p>Promovemos un desarrollo responsable y respetuoso con el medio ambiente y las comunidades.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon-container">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-lightbulb value-icon"></i>
+                    </div>
+                    <h3>Colaboración</h3>
+                    <p>Creamos un ambiente donde las ideas se valoran, comparten y crecen a través del trabajo en equipo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate value cards on scroll
+            const valueCards = document.querySelectorAll('.value-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0) rotateX(0)';
+                        }, index * 150);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            valueCards.forEach((card) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px) rotateX(15deg)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Add subtle hover effects for touch devices
+            if (window.matchMedia("(hover: hover)").matches) {
+                valueCards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-15px) rotateX(5deg)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) rotateX(0)';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postula con Nosotros - QHSEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #454394;
+            --secondary: #8cc053;
+            --accent: #6a9c3f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #6c757d;
+            --gradient-primary: linear-gradient(135deg, #454394 0%, #343276 100%);
+            --gradient-secondary: linear-gradient(135deg, #8cc053 0%, #6a9c3f 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --error-color: #dc3545;
+            --success-color: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Application Section - Split Layout */
+        .work-application {
+            position: relative;
+            padding: 6rem 0;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        
+        .application-container {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 800px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(69, 67, 148, 0.15);
+            background: white;
+        }
+        
+        .application-form-container {
+            flex: 1.2;
+            min-width: 300px;
+            padding: 4rem 3rem;
+            background: white;
+            position: relative;
+        }
+        
+        .application-image {
+            flex: 0.8;
+            min-width: 300px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .application-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/img/pstula.jpg') center/cover no-repeat;
+            opacity: 0.15;
+        }
+        
+        .image-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 500px;
+        }
+        
+        .image-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .image-content p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .benefits-list {
+            text-align: left;
+            margin: 0 auto;
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .benefits-list i {
+            color: var(--secondary);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            min-width: 24px;
+            margin-top: 0.2rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+        
+        /* Form Styles - Mejorados para mejor legibilidad */
+        .application-form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f1f3f5;
+        }
+        
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        .form-section h3 i {
+            margin-right: 0.8rem;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -0.75rem;
+        }
+        
+        .form-group {
+            flex: 1 0 calc(50% - 1.5rem);
+            min-width: 250px;
+            margin: 0 0.75rem 1.5rem;
+            position: relative;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .required-field::after {
+            content: '*';
+            color: var(--error-color);
+            margin-left: 0.3rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(140, 192, 83, 0.2);
+        }
+        
+        .form-control.error {
+            border-color: var(--error-color);
+        }
+        
+        .form-control.success {
+            border-color: var(--success-color);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23454394' viewBox='0 0 16 16'%3E%3Cpath d='M8 12L2 6h12L8 12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 3rem;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        
+        .form-text {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+        
+        .invalid-feedback {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--error-color);
+            line-height: 1.4;
+            min-height: 1.2rem;
+        }
+        
+        .file-upload {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.2rem;
+            border: 2px dashed #e9ecef;
+            border-radius: 12px;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 54px;
+        }
+        
+        .file-upload-label:hover {
+            border-color: var(--secondary);
+            background: rgba(140, 192, 83, 0.05);
+        }
+        
+        .file-upload-label i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .file-upload-label span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            text-align: left;
+            padding-right: 1rem;
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(69, 67, 148, 0.3);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Floating Elements */
+        .floating-shape {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.05;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            top: 10%;
+            right: 5%;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            bottom: 15%;
+            left: 5%;
+            border-radius: 67% 33% 47% 53% / 46% 39% 61% 54%;
+            animation-delay: 3s;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        /* Responsive Design - Mejorado para evitar problemas de texto */
+        @media (max-width: 1199px) {
+            .application-container {
+                margin: 0 1rem;
+            }
+        }
+        
+        @media (max-width: 991px) {
+            .application-container {
+                flex-direction: column;
+                border-radius: 20px;
+                margin: 0;
+            }
+            
+            .application-form-container {
+                padding: 3rem 2rem;
+                order: 2;
+            }
+            
+            .application-image {
+                min-height: 400px;
+                order: 1;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .image-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .image-content p {
+                font-size: 1.1rem;
+            }
+            
+            .benefits-list li {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .work-application {
+                padding: 4rem 0;
+            }
+            
+            .application-form-container {
+                padding: 2.5rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                text-align: center;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+            
+            .image-content {
+                padding: 1.5rem;
+            }
+            
+            .image-content h2 {
+                font-size: 2rem;
+            }
+            
+            .image-content p {
+                font-size: 1.1rem;
+            }
+            
+            .benefits-list {
+                padding-left: 1rem;
+            }
+            
+            .benefits-list li {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+            
+            .form-group {
+                flex: 1 0 100%;
+                margin: 0 0 1.5rem 0;
+            }
+            
+            .form-row {
+                margin: 0;
+            }
+            
+            .form-section h3 {
+                font-size: 1.3rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .form-section h3 i {
+                margin-bottom: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 575px) {
+            .application-form-container {
+                padding: 2rem 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .image-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .image-content {
+                padding: 1rem;
+            }
+            
+            .floating-shape {
+                display: none;
+            }
+            
+            .form-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .form-control {
+                padding: 0.875rem 1rem;
+            }
+            
+            .file-upload-label {
+                padding: 0.875rem 1rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            
+            .file-upload-label span {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .btn-submit {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .application-form-container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .form-control {
+                font-size: 16px; /* Previene zoom en iOS */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Application Section - Split Layout -->
+    <section class="work-application">
+        
+        <div class="container">
+            <div class="application-container">
+                <div class="application-form-container">
+                    <h2 class="section-title">Postula con nosotros</h2>
+                    <p class="section-subtitle">Si deseas ser parte de un equipo dinámico, con visión de futuro y orientado a la excelencia, completa nuestro formulario de postulación y adjunta tu CV.</p>
+                    
+                    <form id="applicationForm" class="application-form" novalidate>
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Información Personal</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre" class="form-label required-field">Nombres completos</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                    <div class="invalid-feedback">Por favor ingresa tus nombres completos.</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="apellidos" class="form-label required-field">Apellidos completos</label>
+                                    <input type="text" class="form-control" id="apellidos" name="apellidos" required>
+                                    <div class="invalid-feedback">Por favor ingresa tus apellidos completos.</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email" class="form-label required-field">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Por favor ingresa un correo electrónico válido.</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono" class="form-label required-field">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                                    <div class="invalid-feedback">Por favor ingresa tu número de teléfono.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-briefcase"></i> Información Profesional</h3>
+                            <div class="form-group">
+                                <label for="puesto" class="form-label required-field">Puesto de interés</label>
+                                <input type="text" class="form-control" id="puesto" name="puesto" required>
+                                <div class="invalid-feedback">Por favor ingresa el puesto de interés.</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="experiencia" class="form-label required-field">Años de experiencia</label>
+                                    <select class="form-control" id="experiencia" name="experiencia" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="0-1">0-1 año</option>
+                                        <option value="1-3">1-3 años</option>
+                                        <option value="3-5">3-5 años</option>
+                                        <option value="5-10">5-10 años</option>
+                                        <option value="10+">Más de 10 años</option>
+                                    </select>
+                                    <div class="invalid-feedback">Por favor selecciona tus años de experiencia.</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="educacion" class="form-label required-field">Nivel educativo más alto</label>
+                                    <select class="form-control" id="educacion" name="educacion" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="bachiller">Bachiller</option>
+                                        <option value="tecnico">Técnico</option>
+                                        <option value="universitario">Universitario</option>
+                                        <option value="maestria">Maestría</option>
+                                        <option value="doctorado">Doctorado</option>
+                                    </select>
+                                    <div class="invalid-feedback">Por favor selecciona tu nivel educativo.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documents -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-file-alt"></i> Documentos</h3>
+                            <div class="form-group">
+                                <label for="cv" class="form-label required-field">Curriculum Vitae (PDF)</label>
+                                <div class="file-upload">
+                                    <label class="file-upload-label">
+                                        <span>Seleccionar archivo PDF</span>
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </label>
+                                    <input type="file" class="file-upload-input" id="cv" name="cv" accept=".pdf" required>
+                                </div>
+                                <div class="form-text">Sube tu CV en formato PDF (máximo 5MB).</div>
+                                <div class="invalid-feedback">Por favor adjunta tu CV en formato PDF.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="carta" class="form-label">Carta de presentación (opcional)</label>
+                                <div class="file-upload">
+                                    <label class="file-upload-label">
+                                        <span>Seleccionar archivo</span>
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </label>
+                                    <input type="file" class="file-upload-input" id="carta" name="carta" accept=".pdf,.doc,.docx">
+                                </div>
+                                <div class="form-text">Si deseas, adjunta una carta de presentación.</div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-info-circle"></i> Información Adicional</h3>
+                            <div class="form-group">
+                                <label for="mensaje" class="form-label">¿Por qué te interesa trabajar con nosotros?</label>
+                                <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos qué te motiva a formar parte de nuestro equipo..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-submit" id="submitButton">
+                            <span class="loading-spinner" id="loadingSpinner"></span>
+                            <i class="fas fa-paper-plane"></i>Enviar CV / Postular Ahora
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="application-image">
+                    <div class="image-content">
+                        <h2>¡Únete a Nuestro Equipo!</h2>
+                        <p>En QHSEC valoramos el talento y buscamos profesionales apasionados por la seguridad, calidad y medio ambiente.</p>
+                        
+                        <ul class="benefits-list">
+                            <li><i class="fas fa-check-circle"></i> Ambiente de trabajo colaborativo e inclusivo</li>
+                            <li><i class="fas fa-check-circle"></i> Oportunidades de crecimiento y desarrollo profesional</li>
+                            <li><i class="fas fa-check-circle"></i> Proyectos desafiantes con impacto real</li>
+                            <li><i class="fas fa-check-circle"></i> Formación continua y programas de certificación</li>
+                            <li><i class="fas fa-check-circle"></i> Compensación competitiva y beneficios adicionales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('applicationForm');
+        const fileInputs = document.querySelectorAll('.file-upload-input');
+
+        // Cambiar etiquetas de archivo al seleccionar
+        fileInputs.forEach(input => {
+            const label = input.previousElementSibling;
+            
+            input.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    label.innerHTML = `<span>${this.files[0].name}</span> <i class="fas fa-check-circle" style="color: #8cc053;"></i>`;
+                } else {
+                    label.innerHTML = '<span>Seleccionar archivo</span> <i class="fas fa-cloud-upload-alt"></i>';
+                }
+            });
+        });
+
+        // Validación simple (opcional)
+        form.addEventListener('submit', function(e) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    isValid = false;
+
+                    field.addEventListener('input', function () {
+                        if (this.value.trim()) {
+                            this.style.borderColor = '#e9ecef';
+                        }
+                    });
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault(); // Solo prevenimos si hay errores
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>
+
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">Postulación Exitosa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>¡Gracias por postularte!</h4>
+                    <p>Hemos recibido tu información correctamente. Revisaremos tu perfil y nos contactaremos contigo si hay coincidencia con nuestras necesidades actuales.</p>
+                    <p class="text-muted mt-3">Te hemos enviado un correo de confirmación con los detalles de tu postulación.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="errorModalLabel">Error al enviar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon text-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h4>¡Lo sentimos!</h4>
+                    <p id="errorMessage">Ha ocurrido un error al enviar tu postulación. Por favor, inténtalo de nuevo más tarde.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="whatsapp-chat.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Application Form Handling
+            const applicationForm = document.getElementById('applicationForm');
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            const errorModal = new bootstrap.Modal(document.getElementById('errorModal'));
+            const submitButton = document.getElementById('submitButton');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Validación del formulario con Bootstrap
+            applicationForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Validar formulario
+                if (!applicationForm.checkValidity()) {
+                    e.stopPropagation();
+                    applicationForm.classList.add('was-validated');
+                    return;
+                }
+                
+                // Validar tamaño de archivo CV
+                const cvFile = document.getElementById('cv').files[0];
+                if (cvFile && cvFile.size > 5 * 1024 * 1024) { // 5MB
+                    alert('El archivo CV no puede ser mayor a 5MB.');
+                    return;
+                }
+                
+                // Mostrar indicador de carga
+                const originalText = submitButton.innerHTML;
+                submitButton.innerHTML = '<span class="loading-spinner" style="display: inline-block;"></span> Enviando...';
+                submitButton.disabled = true;
+                
+                try {
+                    // Recopilar datos del formulario
+                    const formData = new FormData();
+                    formData.append('nombre', document.getElementById('nombre').value);
+                    formData.append('apellidos', document.getElementById('apellidos').value);
+                    formData.append('email', document.getElementById('email').value);
+                    formData.append('telefono', document.getElementById('telefono').value);
+                    formData.append('puesto', document.getElementById('puesto').value);
+                    formData.append('experiencia', document.getElementById('experiencia').value);
+                    formData.append('educacion', document.getElementById('educacion').value);
+                    formData.append('mensaje', document.getElementById('mensaje').value);
+                    
+                    // Añadir archivos
+                    const cvFileInput = document.getElementById('cv');
+                    if (cvFileInput.files.length > 0) {
+                        formData.append('cv', cvFileInput.files[0]);
+                    }
+                    
+                    const cartaFileInput = document.getElementById('carta');
+                    if (cartaFileInput.files.length > 0) {
+                        formData.append('carta', cartaFileInput.files[0]);
+                    }
+                    
+                    // Enviar datos al servidor PHP
+                    const response = await fetch('procesar_postulacion.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const result = await response.text();
+                    
+                    if (response.ok) {
+                        // Mostrar modal de éxito
+                        successModal.show();
+                        
+                        // Resetear formulario
+                        applicationForm.reset();
+                        applicationForm.classList.remove('was-validated');
+                    } else {
+                        throw new Error(result || 'Error en el servidor');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    
+                    // Mostrar modal de error
+                    document.getElementById('errorMessage').textContent = 
+                        'Error al enviar el formulario: ' + error.message + 
+                        '. Por favor, inténtalo de nuevo o contacta con soporte técnico.';
+                    errorModal.show();
+                } finally {
+                    // Restaurar botón
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                }
+            });
+
+            // Validación en tiempo real
+            const inputs = applicationForm.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', () => {
+                    if (!input.checkValidity()) {
+                        input.classList.add('is-invalid');
+                    } else {
+                        input.classList.remove('is-invalid');
+                    }
+                });
+            });
+        });
+    </script>
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Initialize Bootstrap tooltips for navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+
+                    // Handle navbar scroll effect
+                    const nav = document.querySelector('.navbar#mainNav');
+                    const handleScroll = () => {
+                        if (window.scrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+                    };
+
+                    // Throttle scroll event for performance
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return (...args) => {
+                            if (!inThrottle) {
+                                func(...args);
+                                inThrottle = true;
+                                setTimeout(() => inThrottle = false, limit);
+                            }
+                        };
+                    };
+
+                    // Set active nav link based on current page
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href').split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+
+                    window.addEventListener('scroll', throttle(handleScroll, 100));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

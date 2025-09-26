@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gestión QHSEC, tu aliado estratégico en consultoría y capacitación en calidad, seguridad, salud ocupacional y medio ambiente en Lima, Perú. Líderes con más de 13 años de experiencia.">
+    <meta name="keywords" content="Gestión QHSEC, consultoría, auditoría, seguridad ocupacional, salud ocupacional, medio ambiente, capacitación, monitoreo ocupacional, Lima, Perú, ISO 9001, ISO 14001, ISO 45001">
+    <meta name="author" content="Gestión QHSEC">
+    <meta property="og:title" content="Gestión QHSEC - Sobre Nosotros">
+    <meta property="og:description" content="Líderes en consultoría y capacitación en calidad, seguridad, salud ocupacional y medio ambiente para industrias de producción y servicios en Perú.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gestionqhsec.com/nosotros">
+    <meta property="og:image" content="assets/img/logo.png">
+    <title>Gestión QHSEC - Sobre Nosotros</title>
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQov1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous">
+
+    <style>
+        :root {
+            --primary-color: #454394;
+            --secondary-color: #8cc053;
+            --secondary-dark: #6a9c3f;
+            --text-dark: #1a1a1a;
+            --text-muted: #6c757d;
+            --bg-light: #f8f9fa;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease-in-out;
+            --navbar-height: 80px;
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --text: #333333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        /* ================= HERO ================= */
+        .gq-hero {
+            background: url('assets/img/carousel/6-scaled.jpg') no-repeat center center;
+            background-size: cover;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: var(--navbar-height);
+        }
+
+        .gq-hero .gq-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(69, 67, 148, 0.4) 0%, rgba(52, 50, 118, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .gq-hero .gq-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            padding: 0 1.5rem;
+        }
+
+        /* Title */
+        .gq-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* Subtitle */
+        .gq-hero .gq-lead {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            line-height: 1.5;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        /* Highlight text */
+        .gq-highlight {
+            color: var(--secondary-color);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        .gq-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(140,192,83,0.3);
+            transform: skewX(-15deg);
+            z-index: -1;
+        }
+
+        /* CTA Button */
+        .gq-btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(69,67,148,0.4);
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .gq-btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(140,192,83,0.5);
+            color: #fff;
+        }
+        .gq-btn-primary:active {
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            background-color: #ffffff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background-color: #ffffff;
+        }
+
+        .form-control {
+            border: 1px solid var(--text-muted);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            padding: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+            outline: none;
+        }
+
+        .form-floating > label {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary-color);
+        }
+
+        .invalid-feedback {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #dc3545;
+        }
+
+        .modal-footer .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #ffffff;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(69, 67, 148, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+            width: 1.5em;
+            height: 1.5em;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        #submitSuccessMessage, #submitErrorMessage {
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid var(--text-muted);
+            font-family: 'Inter', sans-serif;
+        }
+
+        #submitSuccessMessage .text-success {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        #submitErrorMessage .text-danger {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) scale(1); opacity: 0.7; }
+            50% { transform: translate(15px,20px) scale(1.1); opacity: 0.9; }
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1200px) {
+            .gq-hero h1 { font-size: 4rem; }
+            .gq-hero .gq-lead { font-size: 1.6rem; }
+        }
+        @media (max-width: 992px) {
+            .gq-hero { min-height: 90vh; }
+            .gq-hero h1 { font-size: 3.5rem; }
+            .gq-hero .gq-lead { font-size: 1.4rem; }
+            .gq-btn-primary { font-size: 1.1rem; padding: 0.9rem 2rem; }
+        }
+        @media (max-width: 768px) {
+            .gq-hero { min-height: 85vh; }
+            .gq-hero h1 { font-size: 2.8rem; }
+            .gq-hero .gq-lead { font-size: 1.3rem; }
+            .gq-btn-primary { font-size: 1rem; padding: 0.8rem 1.8rem; }
+        }
+        @media (max-width: 576px) {
+            .gq-hero { min-height: 80vh; }
+            .gq-hero h1 { font-size: 2.3rem; }
+            .gq-hero .gq-lead { font-size: 1.1rem; }
+            .gq-btn-primary { font-size: 0.95rem; padding: 0.7rem 1.5rem; }
+        }
+
+        /* About Section - Premium Parallax Design */
+        .about-section {
+            position: relative;
+            height: 100vh;
+            min-height: 800px;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            isolation: isolate;
+        }
+
+        /* Parallax Background */
+        .parallax-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            z-index: -2;
+        }
+
+        .parallax-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.03)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+
+        /* Premium Container */
+        .premium-container {
+            width: 90%;
+            max-width: 1500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Premium Content Box */
+        .premium-content-box {
+            display: flex;
+            background: rgba(69, 67, 148, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+
+        /* Text Content */
+        .premium-text-content {
+            flex: 1;
+            padding: 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-wrapper {
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            position: relative;
+        }
+
+        .title-word {
+            display: inline-block;
+            position: relative;
+        }
+
+        .title-word-1 {
+            color: var(--white);
+        }
+
+        .title-word-2 {
+            color: var(--secondary);
+            margin-left: 0.5em;
+        }
+
+        .title-line {
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            margin-top: 1.5rem;
+            transform-origin: left;
+        }
+
+        .premium-about-text {
+            max-width: 700px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .premium-about-text p {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s ease;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .premium-about-text p::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.8em;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .premium-about-text strong {
+            color: var(--white);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .premium-about-text strong::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .premium-about-text strong:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Image Content */
+        .premium-image-content {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .image-frame {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transform: translateZ(30px);
+            transition: all 0.5s ease;
+        }
+
+        .premium-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 1s ease;
+        }
+
+        .image-reflection {
+            position: absolute;
+            bottom: -50%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.2), transparent);
+            transform: scaleY(-1);
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
+        .image-highlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(140, 192, 83, 0.1), transparent 60%);
+        }
+
+        /* Hover Effects */
+        .premium-content-box:hover .image-frame {
+            transform: translateZ(50px);
+        }
+
+        .premium-content-box:hover .premium-image {
+            transform: scale(1.05);
+        }
+
+        /* Active States */
+        .animated-text.visible {
+            transform: translateY(0) !important;
+            opacity: 1 !important;
+            color: var(--white) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .premium-title {
+                font-size: 3.5rem;
+            }
+            
+            .premium-text-content {
+                padding: 4rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .about-section {
+                height: auto;
+                min-height: auto;
+                padding: 8rem 0;
+            }
+            
+            .premium-content-box {
+                flex-direction: column;
+            }
+            
+            .premium-text-content {
+                padding: 4rem 2rem;
+            }
+            
+            .premium-image-content {
+                padding: 0 2rem 4rem;
+            }
+            
+            .image-frame {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .premium-title {
+                font-size: 2.8rem;
+            }
+            
+            .premium-about-text {
+                font-size: 1.1rem;
+            }
+            
+            .premium-text-content {
+                padding: 3rem 1.5rem;
+            }
+            
+            .premium-image-content {
+                padding: 0 1.5rem 3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .premium-title {
+                font-size: 2.2rem;
+            }
+            
+            .premium-about-text p {
+                padding-left: 1.5rem;
+            }
+            
+            .premium-about-text p::before {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .image-frame {
+                height: 300px;
+            }
+        }
+
+        /* Timeline Section - Horizontal Carousel Design */
+        .timeline-carousel-section {
+            padding: 5rem 0;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-header h2 span {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .timeline-header h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        .timeline-carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .timeline-carousel-container p {
+            color: #6c757d;
+        }
+            
+        .timeline-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin-bottom: 2rem;
+            padding: 2rem 0;
+        }
+
+        .timeline-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .timeline-item {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+            margin-right: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(69, 67, 148, 0.1);
+        }
+
+        .timeline-item:last-child {
+            margin-right: 0;
+        }
+
+        .timeline-item.active {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--secondary);
+        }
+
+        .item-year {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(140, 192, 83, 0.3);
+            z-index: 2;
+        }
+
+        .item-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--white);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem auto 1rem;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .item-icon {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .item-content {
+            color: var(--text);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--secondary);
+            transform: scale(1.3);
+        }
+
+        .timeline-progress {
+            height: 6px;
+            background: rgba(69, 67, 148, 0.1);
+            border-radius: 3px;
+            margin: 2rem auto;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            position: absolute;
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-header h2 {
+                font-size: 2rem;
+            }
+            
+            .timeline-item {
+                flex: 0 0 280px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .timeline-carousel-section {
+                padding: 3rem 0;
+            }
+            
+            .timeline-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .timeline-item {
+                flex: 0 0 260px;
+                padding: 1.5rem;
+            }
+            
+            .item-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+            
+            .item-title {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Strategic Pillars Section */
+.strategic-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 500px;
+    height: auto;
+}
+
+/* Half Sections */
+.half-section {
+    flex: 1;
+    min-height: 300px;
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mission-half {
+    background: var(--primary);
+}
+
+.vision-half {
+    background: var(--secondary);
+}
+
+/* Content Container */
+.content-container {
+    max-width: 460px;
+    color: var(--light);
+    z-index: 2;
+}
+
+/* Icon */
+.section-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: var(--light);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.section-icon:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Title */
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--light);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background: var(--light);
+}
+
+/* Content Text */
+.section-content {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: center;
+    color: var(--light);
+}
+
+/* Divider Line */
+.divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--light), transparent);
+    z-index: 1;
+}
+
+.divider::before {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: var(--light);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .strategic-pillars {
+        flex-direction: column;
+    }
+
+    .half-section {
+        padding: 40px 30px;
+        min-height: 400px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .section-content {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .half-section {
+        padding: 30px 20px;
+        min-height: 350px;
+    }
+
+    .section-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .section-content {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .half-section {
+        padding: 20px 15px;
+        min-height: 300px;
+    }
+
+    .section-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+    }
+
+    .section-content {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+}
+
+
+
+
+
+
+        /* Team Section Enhanced */
+        .team-section-enhanced {
+            position: relative;
+            padding: 5rem 0;
+            background-color: var(--white);
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .header-badge {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            animation: rotate 15s linear infinite;
+        }
+
+        .header-badge i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            z-index: 2;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-header span {
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Grid general para el equipo */
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* Tarjeta 3D: 4 columnas en pantallas grandes */
+        .team-card-3d {
+            flex: 1 1 calc(25% - 2rem);
+            max-width: calc(25% - 2rem);
+            background: transparent;
+            perspective: 1000px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsivo: 3 columnas en pantallas medianas */
+        @media (max-width: 1200px) {
+            .team-card-3d {
+                flex: 1 1 calc(33.333% - 2rem);
+                max-width: calc(33.333% - 2rem);
+            }
+        }
+
+        /* Responsivo: 2 columnas en pantallas pequeñas */
+        @media (max-width: 992px) {
+            .team-card-3d {
+                flex: 1 1 calc(50% - 2rem);
+                max-width: calc(50% - 2rem);
+            }
+        }
+
+        /* Responsivo: 1 columna en móviles */
+        @media (max-width: 600px) {
+            .team-card-3d {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        /* Contenedor interno 3D */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-height: 350px;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Efecto flip al pasar el mouse */
+        .team-card-3d:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Lados de la tarjeta */
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Lado frontal */
+        .card-front {
+            background: var(--white);
+            padding: 1.5rem;
+            border: 1px solid rgba(69, 67, 148, 0.1);
+        }
+
+        /* Lado posterior */
+        .card-back {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            transform: rotateY(180deg);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        /* Imagen del miembro */
+        .member-image-container {
+            width: 100%;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Imagen circular */
+        .circular-image-wrapper {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            outline: 2px solid var(--secondary-light);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilo de la imagen */
+        .member-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Efecto zoom en hover */
+        .team-card-3d:hover .member-image {
+            transform: scale(1.05);
+        }
+
+        /* Información del miembro */
+        .member-info {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+        }
+
+        /* Nombre del miembro */
+        .member-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cargo del miembro */
+        .position {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Etiquetas de especialidades */
+        .expertise-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 0.3rem;
+        }
+
+        .expertise-tags span {
+            background: rgba(140, 192, 83, 0.1);
+            color: var(--secondary-dark);
+            padding: 0.25rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid rgba(140, 192, 83, 0.2);
+            white-space: nowrap;
+        }
+
+        /* Quote Content Styles */
+        .quote-content {
+            max-width: 260px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quote-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+            transition: transform 0.3s ease;
+        }
+
+        .member-quote {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 0 0 1rem;
+            font-style: italic;
+        }
+
+        .quote-signature {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 0.6rem;
+        }
+
+        .quote-signature p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin: 0;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* Team Responsive Design */
+        @media (max-width: 992px) {
+            .section-header {
+                margin-bottom: 3rem;
+            }
+            
+            .header-badge {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .header-badge i {
+                font-size: 2.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.4rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .team-card-3d {
+                flex: 1 1 calc(50% - 2rem);
+                max-width: calc(50% - 2rem);
+            }
+            
+            .circular-image-wrapper {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .team-card-3d {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .circular-image-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        /* Benefits Accordion Section */
+        .benefits-accordion-section {
+            padding: 6rem 0;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .accordion-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .accordion-title span {
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .accordion-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        .accordion-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .accordion-spin {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #8cc053;
+        }
+
+        /* Accordion Grid */
+        .accordion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Accordion Card */
+        .accordion-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .accordion-card-header {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 85px;
+        }
+
+        .accordion-card-header:hover {
+            background-color: var(--bg-light);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(140, 192, 83, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: auto;
+            transition: all 0.3s ease;
+            line-height: 1.4;
+        }
+
+        .accordion-toggle {
+            color: var(--secondary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+            flex-shrink: 0;
+        }
+
+        .accordion-card-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.5rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .accordion-card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            padding-bottom: 1.5rem;
+            margin: 0;
+        }
+
+        /* Active State */
+        .accordion-card.active {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .accordion-card.active .accordion-card-header {
+            background-color: var(--bg-light);
+        }
+
+        .accordion-card.active .card-icon {
+            background: var(--secondary);
+            color: var(--white);
+            transform: rotate(15deg);
+        }
+
+        .accordion-card.active .accordion-toggle {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .accordion-card.active .accordion-card-content {
+            max-height: 200px;
+        }
+
+        /* Hover Effects */
+        .accordion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .accordion-card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            position: relative;
+            padding: 6rem 2rem;
+            background: linear-gradient(rgba(69, 67, 148, 0.6), rgba(69, 67, 148, 0.6)), url('assets/img/carousel/7-scaled.jpg') no-repeat center center/cover;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .cta-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* CTA Content */
+        .cta-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 3;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .cta-title-line {
+            display: block;
+        }
+
+        .cta-title-line.accent {
+            color: var(--secondary);
+        }
+
+        .cta-text {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-text strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* CTA Button */
+        .cta-button-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            background-color: var(--secondary);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(140, 192, 83, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .button-icon {
+            margin-left: 0.7rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .button-afterglow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-light);
+            border-radius: 50px;
+            z-index: 1;
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        /* Hover Effects */
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(140, 192, 83, 0.4);
+        }
+
+        .cta-button:hover .button-icon {
+            transform: translateX(5px);
+        }
+
+        .cta-button:hover .button-afterglow {
+            opacity: 1;
+            transform: scale(1.4);
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .cta-section {
+                padding: 4rem 1.5rem;
+                text-align: center;
+            }
+            
+            .cta-button {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 250px;
+                margin: 1rem auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cta-title {
+                font-size: 1.5rem;
+                line-height: 1.3;
+            }
+            
+            .cta-text {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .cta-content {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <header class="gq-hero" aria-labelledby="gq-hero-title">
+        <div class="gq-overlay"></div>
+        <div class="gq-container px-4 px-lg-5 text-center">
+            
+            <!-- Título principal -->
+            <h1 id="gq-hero-title" class="mb-4">Sobre Gestión QHSEC</h1>
+            
+            <!-- CTA -->
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#contactModal" class="gq-btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+                    <i class="fas fa-envelope me-2"></i> Conecta con Nosotros
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section - Premium Parallax Design -->
+    <section class="about-section" id="about">
+        <!-- Background Layer -->
+        <div class="parallax-background"></div>
+        
+        <!-- Content Container -->
+        <div class="premium-container">
+            <!-- Floating Content Box -->
+            <div class="premium-content-box">
+                <!-- Text Content -->
+                <div class="premium-text-content">
+                    <div class="title-wrapper">
+                        <h2 class="premium-title">
+                            <span class="title-word title-word-1">Quiénes Somos</span>
+                        </h2>
+                        <div class="title-line"></div>
+                    </div>
+                    
+                    <div class="premium-about-text">
+                        <p class="animated-text">Nuestra empresa <strong>GESTIÓN QHSEC S.A.C.</strong> con más de <strong>13 años</strong> en el rubro de consultoría, asesoría y brindando soluciones integrales en las áreas de calidad, medio ambiente, seguridad y salud en el trabajo, también en higiene industrial; para las diferentes industrias extractivas de producción y servicios.</p>
+                        
+                        <p class="animated-text">Contamos con un <strong>Staff de profesionales experimentados y competentes</strong>, como ingenieros de diversas especializaciones, así como abogados, psicólogos para poder atender las necesidades de nuestros clientes.</p>
+                    </div>
+                </div>
+                
+                <!-- Image Content -->
+                <div class="premium-image-content">
+                    <div class="image-frame">
+                        <img src="assets/img/carousel/1-1-scaled.jpg" alt="Equipo profesional de QHSEC" class="premium-image">
+                        <div class="image-reflection"></div>
+                        <div class="image-highlight"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section - Horizontal Carousel Design -->
+    <section class="timeline-carousel-section">
+        <div class="container">
+            <!-- Header Section -->
+            <div class="timeline-header">
+                <h2>Línea de tiempo <span>Gestión QHSEC</span></h2>
+                <p class="section-subtitle">Más de 13 años de compromiso, innovación y crecimiento</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <!-- Timeline Progress Bar -->
+            <div class="timeline-progress">
+                <div class="progress-bar" id="timeline-progress"></div>
+            </div>
+
+            <!-- Timeline Carousel -->
+            <div class="timeline-carousel-container">
+                <div class="timeline-carousel" id="timeline-carousel">
+                    
+                    <!-- 2013 -->
+                    <div class="timeline-item" data-year="2013">
+                        <div class="item-year">2013</div>
+                        <div class="item-icon"><i class="fas fa-building"></i></div>
+                        <h3 class="item-title">Fundación y Afiliación</h3>
+                        <div class="item-content">
+                            <p>Se constituye <strong>Gestión QHSEC S.A.C.</strong> en Lima con un enfoque en <strong>sistemas de gestión</strong>. Ese mismo año, se afilia a la <strong>Cámara de Comercio de Lima</strong>, manteniendo su membresía hasta hoy.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2014 -->
+                    <div class="timeline-item" data-year="2014">
+                        <div class="item-year">2014</div>
+                        <div class="item-icon"><i class="fas fa-users"></i></div>
+                        <h3 class="item-title">Primeros Proyectos Corporativos</h3>
+                        <div class="item-content">
+                            <p>Se desarrollan los primeros <strong>proyectos de auditoría y capacitación</strong> en Seguridad y Salud en el Trabajo para empresas del sector industrial y de servicios.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2015 -->
+                    <div class="timeline-item" data-year="2015">
+                        <div class="item-year">2015</div>
+                        <div class="item-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <h3 class="item-title">Diversificación de Servicios</h3>
+                        <div class="item-content">
+                            <p>Se amplía la oferta hacia <strong>ingeniería, gestión de riesgos, compliance y permisos</strong>, consolidando nuevas líneas de asesoría.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2016 -->
+                    <div class="timeline-item" data-year="2016">
+                        <div class="item-year">2016</div>
+                        <div class="item-icon"><i class="fas fa-certificate"></i></div>
+                        <h3 class="item-title">Servicios en Normas ISO</h3>
+                        <div class="item-content">
+                            <p>Se incorporan servicios de <strong>implementación y asesoría en certificaciones internacionales</strong> como ISO 9001, ISO 14001 y OHSAS 18001.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2017 -->
+                    <div class="timeline-item" data-year="2017">
+                        <div class="item-year">2017</div>
+                        <div class="item-icon"><i class="fas fa-users-cog"></i></div>
+                        <h3 class="item-title">Consolidación Institucional</h3>
+                        <div class="item-content">
+                            <p>La empresa fortalece su <strong>misión, visión y valores</strong>, basados en excelencia, integridad, puntualidad e innovación.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2018 -->
+                    <div class="timeline-item" data-year="2018">
+                        <div class="item-year">2018</div>
+                        <div class="item-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3 class="item-title">Expansión de Proyectos</h3>
+                        <div class="item-content">
+                            <p>Se incrementa la participación en <strong>auditorías externas y capacitaciones técnicas</strong>, atendiendo a más sectores productivos.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2019 -->
+                    <div class="timeline-item" data-year="2019">
+                        <div class="item-year">2019</div>
+                        <div class="item-icon"><i class="fas fa-industry"></i></div>
+                        <h3 class="item-title">Expansión de Clientes</h3>
+                        <div class="item-content">
+                            <p>Se consolida la presencia en <strong>minería, construcción, manufactura y servicios</strong>, fortaleciendo alianzas estratégicas.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2020 -->
+                    <div class="timeline-item" data-year="2020">
+                        <div class="item-year">2020</div>
+                        <div class="item-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="item-title">Adaptación en Pandemia</h3>
+                        <div class="item-content">
+                            <p>Gestión QHSEC implementa <strong>protocolos de bioseguridad</strong> y adapta sus servicios de consultoría y capacitación a la modalidad virtual.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2021 -->
+                    <div class="timeline-item" data-year="2021">
+                        <div class="item-year">2021</div>
+                        <div class="item-icon"><i class="fas fa-laptop"></i></div>
+                        <h3 class="item-title">Herramientas Online</h3>
+                        <div class="item-content">
+                            <p>La empresa empezó a utilizar <strong>plataformas en línea</strong> para realizar capacitaciones y monitoreos de manera virtual.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2022 -->
+                    <div class="timeline-item" data-year="2022">
+                        <div class="item-year">2022</div>
+                        <div class="item-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3 class="item-title">Innovación en Servicios</h3>
+                        <div class="item-content">
+                            <p>Se amplían los servicios de <strong>gestión integral en seguridad, salud, calidad y sostenibilidad</strong>, fortaleciendo el acompañamiento práctico a las empresas en sus procesos operativos y normativos.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2023 -->
+                    <div class="timeline-item" data-year="2023">
+                        <div class="item-year">2023</div>
+                        <div class="item-icon"><i class="fas fa-award"></i></div>
+                        <h3 class="item-title">10 Años de Trayectoria</h3>
+                        <div class="item-content">
+                            <p>Gestión QHSEC celebra una década ofreciendo <strong>soluciones integrales en Calidad, Seguridad, Salud y Medio Ambiente</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2024 -->
+                    <div class="timeline-item" data-year="2024">
+                        <div class="item-year">2024</div>
+                        <div class="item-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="item-title">Crecimiento Estratégico</h3>
+                        <div class="item-content">
+                            <p>La empresa amplía sus <strong>servicios de consultoría en gestión empresarial, riesgos e ingeniería</strong>, fortaleciendo su alcance nacional.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2025 -->
+                    <div class="timeline-item" data-year="2025">
+                        <div class="item-year">2025</div>
+                        <div class="item-icon"><i class="fas fa-handshake"></i></div>
+                        <h3 class="item-title">13 Años de Compromiso</h3>
+                        <div class="item-content">
+                            <p><strong>Gestión QHSEC</strong> cumple 13 años de trayectoria, consolidándose como un <strong>referente en sistemas de gestión, seguridad y sostenibilidad</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Futuro -->
+                    <div class="timeline-item" data-year="Futuro">
+                        <div class="item-year">Futuro</div>
+                        <div class="item-icon"><i class="fas fa-forward"></i></div>
+                        <h3 class="item-title">Compromiso hacia adelante</h3>
+                        <div class="item-content">
+                            <p>Gestión QHSEC reafirma su <strong>profesionalismo, innovación y compromiso</strong> con la calidad, seguridad y sostenibilidad, mirando con confianza a los próximos desafíos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Navigation -->
+                <div class="carousel-nav">
+                    <button class="carousel-btn" id="prev-btn" aria-label="Atrás">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn" id="next-btn" aria-label="Siguiente">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Carousel Dots -->
+                <div class="carousel-dots" id="carousel-dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Pillars Section -->
+    <section class="strategic-pillars" id="mission-vision">
+        <!-- Mission Half -->
+        <div class="half-section mission-half">
+            <div class="content-container">
+                <div class="section-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h2 class="section-title">Misión</h2>
+                <div class="section-content">
+                    <p>Somos socios estratégicos de nuestros clientes, proporcionándoles asesoramiento técnico y práctico para garantizar la calidad, seguridad y bienestar, gestión ambiental y de sostenibilidad de sus operaciones. Estamos comprometidos en contribuir al éxito sostenible de las organizaciones, protegiendo a las personas y el entorno donde operan o inciden.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider Line -->
+        <div class="divider"></div>
+
+        <!-- Vision Half -->
+        <div class="half-section vision-half">
+            <div class="content-container">
+                <div class="section-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h2 class="section-title">Visión</h2>
+                <div class="section-content">
+                    <p>Ser líderes reconocidos a nivel nacional e internacional en servicios de consultoría de calidad, seguridad y salud en el trabajo, ambiente y sostenibilidad. A través de la innovación constante y un firme compromiso con sus valores, la empresa se constituye como agente de cambio positivo, fortaleciendo junto a sus clientes una cultura generativa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sección de Valores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Sección de valores */
+.values-section {
+    padding: 80px 20px;
+    background: #ffffff;
+}
+
+.values-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.values-main-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: #454394; /* Nuevo color */
+    line-height: 1.3;
+}
+
+.highlight {
+    color: #8cc053; /* Nuevo color */
+    position: relative;
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: rgba(140, 192, 83, 0.2); /* #8cc053 con opacidad */
+    z-index: -1;
+}
+
+/* Grid de valores */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* Items de valor */
+.value-item {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.value-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #454394, #8cc053); /* Nuevos colores */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.value-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.value-item:hover::before {
+    transform: scaleX(1);
+}
+
+.value-icon {
+    position: relative;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.value-icon i {
+    font-size: 2.5rem;
+    color: #ffffff; /* Nuevo color */
+    background: #454394; /* #454394 con opacidad */
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.value-item:hover .value-icon i {
+    transform: scale(1.1);
+    background: #8cc053; /* Hover con más opacidad */
+}
+
+.value-number {
+    position: absolute;
+    top: -15px;
+    right: 0;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(69, 67, 148, 0.05); /* Nuevo color */
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+.value-item:hover .value-number {
+    color: #8cc053; /* Hover con #8cc053 */
+}
+
+.value-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #454394; /* Nuevo color */
+}
+
+.value-description {
+    color: #5a6c7d;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .values-main-title {
+        font-size: 2.2rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-item {
+        padding: 30px 20px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="values-container">
+            <h1 class="values-main-title">El fundamento que <span class="highlight">guía cada paso</span></h1>
+            
+            <div class="values-grid">
+                <!-- Value 1: Integridad -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-brain"></i> <!-- Integridad: dirección moral -->
+                        <div class="value-number">01</div>
+                    </div>
+                    <h3 class="value-title">Integridad</h3>
+                    <p class="value-description">Guiamos nuestras acciones con transparencia, ética y responsabilidad, generando confianza duradera con nuestros clientes, aliados y colaboradores.</p>
+                </div>
+
+                <!-- Value 2: Honestidad -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-heart"></i> <!-- Honestidad: transparencia, ver lo real -->
+                        <div class="value-number">02</div>
+                    </div>
+                    <h3 class="value-title">Honestidad</h3>
+                    <p class="value-description">Somos veraces, sinceros y coherentes en todas nuestras relaciones, fortaleciendo vínculos basados en la confianza y el respeto mutuo.</p>
+                </div>
+
+                <!-- Value 3: Compromiso -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i> <!-- Compromiso: cuidar, implicarse -->
+                        <div class="value-number">03</div>
+                    </div>
+                    <h3 class="value-title">Compromiso</h3>
+                    <p class="value-description">Ponemos como prioridad la protección de las personas y el bienestar laboral, cumpliendo estrictamente con normas y estándares internacionales.</p>
+                </div>
+
+                <!-- Value 4: Calidad -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i> <!-- Calidad: certificación, excelencia -->
+                        <div class="value-number">04</div>
+                    </div>
+                    <h3 class="value-title">Calidad</h3>
+                    <p class="value-description">Nos comprometemos a ofrecer servicios de excelencia, centrados en altos estándares, innovación y mejora continua para superar las expectativas.</p>
+                </div>
+
+                <!-- Value 5: Sostenibilidad -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i> <!-- Sostenibilidad: naturaleza, medio ambiente -->
+                        <div class="value-number">05</div>
+                    </div>
+                    <h3 class="value-title">Sostenibilidad</h3>
+                    <p class="value-description">Mantenemos nuestras actividades sin comprometer los recursos naturales, económicos y sociales, promoviendo un desarrollo responsable.</p>
+                </div>
+
+                <!-- Value 6: Colaboración -->
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-people-arrows"></i> <!-- Colaboración: interacción entre personas -->
+                        <div class="value-number">06</div>
+                    </div>
+                    <h3 class="value-title">Colaboración</h3>
+                    <p class="value-description">Fomentamos un ambiente de cooperación donde las ideas son valoradas y las soluciones creativas surgen del trabajo conjunto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+
+    <!-- Team Section Enhanced -->
+<section class="team-section-enhanced" id="equipo">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header text-center">
+            <div class="header-badge">
+                <div class="badge-circle"></div>
+                <i class="fas fa-users"></i>
+            </div>
+            <h2>Nuestro <span>Equipo Gestión QHSEC</span></h2>
+            <p class="section-subtitle text-center">Profesionales dedicados a garantizar la seguridad, salud y sostenibilidad de tu empresa</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <!-- Team Grid -->
+        <div class="team-grid">
+            <!-- Member 1 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/mauricio-velazquez.jpg" alt="Mauricio Velázquez" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Ing. Mauricio Velázquez</h3>
+                            <p class="position">Gerente General</p>
+                            <div class="expertise-tags">
+                                <span>Estrategia</span>
+                                <span>Liderazgo</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Nuestra misión es transformar la gestión en seguridad y salud en una ventaja competitiva para cada cliente."</p>
+                            <div class="quote-signature"><p>- Ing. Mauricio Velázquez</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/leyla-apaza.jpg" alt="Leyla Apaza" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Ing. Leyla Apaza</h3>
+                            <p class="position">Jefa de Operaciones</p>
+                            <div class="expertise-tags">
+                                <span>Seguridad Ocupacional</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Cada norma aplicada con compromiso es un paso hacia un ambiente laboral más seguro y productivo."</p>
+                            <div class="quote-signature"><p>- Ing. Leyla Apaza</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 3 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/tatiana-lloclla.jpg" alt="Tatiana Lloclla" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Ing. Tatiana Lloclla</h3>
+                            <p class="position">Jefa de Administración</p>
+                            <div class="expertise-tags">
+                                <span>Procesos Administrativos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"La eficiencia administrativa garantiza que cada proyecto de seguridad se ejecute con respaldo y sostenibilidad."</p>
+                            <div class="quote-signature"><p>- Ing. Tatiana Lloclla</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 4 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/jose-meneses.jpg" alt="José Meneses" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Ing. José Meneses</h3>
+                            <p class="position">Asesor en Normas ISO</p>
+                            <div class="expertise-tags">
+                                <span>Asesor</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Cumplir con estándares internacionales asegura calidad, confianza y mejora continua."</p>
+                            <div class="quote-signature"><p>- Ing. José Meneses</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 5 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/luzmireya-santana.jpg" alt="Luzmireya Santana" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Ing. Luzmireya Santana</h3>
+                            <p class="position">Área de Operaciones</p>
+                            <div class="expertise-tags">
+                                <span>Capacitación</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Fortalecer las competencias del personal es clave para la seguridad y la mejora continua."</p>
+                            <div class="quote-signature"><p>- Ing. Luzmireya Santana</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 6 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/miguel-atuncar.jpg" alt="Miguel Atuncar" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Miguel Atuncar</h3>
+                            <p class="position">Asesor de Ventas</p>
+                            <div class="expertise-tags">
+                                <span>Ventas</span>
+                                <span>Clientes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Cada cliente es un aliado estratégico; entender sus necesidades es nuestra prioridad."</p>
+                            <div class="quote-signature"><p>- Miguel Atuncar</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 7 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/diego-cornejo.jpg" alt="Diego Cornejo" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Diego Cornejo</h3>
+                            <p class="position">Área de Operaciones</p>
+                            <div class="expertise-tags">
+                                <span>Inspección</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"La coordinación eficiente garantiza que cada servicio se ejecute sin contratiempos."</p>
+                            <div class="quote-signature"><p>- Diego Cornejo</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 8 -->
+            <div class="team-card-3d">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="member-image-container">
+                            <div class="circular-image-wrapper">
+                                <img src="assets/img/diane-mena.jpg" alt="Diane Mena" class="member-image">
+                            </div>
+                        </div>
+                        <div class="member-info">
+                            <h3>Lic. Diane Mena</h3>
+                            <p class="position">Enfermera Ocupacional</p>
+                            <div class="expertise-tags">
+                                <span>Salud Ocupacional</span>
+                                <span>Bienestar Laboral</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="quote-content">
+                            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                            <p class="member-quote">"Cuidar la salud de los trabajadores es proteger el motor de toda organización."</p>
+                            <div class="quote-signature"><p>- Lic. Diane Mena</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Benefits Accordion Section -->
+    <section class="benefits-accordion-section" id="beneficios-qhsec">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="accordion-header text-center">
+                <h2 class="accordion-title">Ventajas <span>Exclusivas</span></h2>
+                <p class="accordion-subtitle">Descubre los beneficios de ser parte de nuestro equipo</p>
+                <div class="accordion-divider">
+                    <div class="accordion-spin"></div>
+                </div>
+            </div>
+
+            <!-- Accordion Grid -->
+            <div class="accordion-grid">
+                
+                <!-- Programa de Fortalecimiento -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Programa de Fortalecimiento</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Capacitaciones continuas para impulsar tu crecimiento profesional.</p>
+                    </div>
+                </div>
+
+                <!-- Salario Competitivo -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Salario Competitivo</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Ofrecemos salarios justos, superiores al promedio del mercado, garantizando estabilidad y reconocimiento al talento.</p>
+                    </div>
+                </div>
+
+                <!-- Seguro de Salud Integral -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-notes-medical"></i>
+                        </div>
+                        <h3>Seguro de Salud Integral</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Acceso a un seguro médico completo con cobertura preventiva, consultas y respaldo en situaciones de emergencia.</p>
+                    </div>
+                </div>
+
+                <!-- Flexibilidad Laboral -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Flexibilidad Laboral</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Horarios flexibles, modalidad híbrida y días libres adicionales para equilibrar tu vida personal y profesional.</p>
+                    </div>
+                </div>
+
+                <!-- Flexibilidad por Estudios -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Flexibilidad de Horarios por Estudios</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Adaptamos los horarios laborales para que continúes tu formación académica sin dejar de crecer profesionalmente.</p>
+                    </div>
+                </div>
+
+                <!-- Capacitación y Desarrollo -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Capacitación y Desarrollo</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Apoyo en cursos, talleres, programas de formación interna y estudios superiores para potenciar tu carrera.</p>
+                    </div>
+                </div>
+
+                <!-- Ambiente Laboral Inspirador -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-people-carry"></i>
+                        </div>
+                        <h3>Ambiente Laboral Inspirador</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Un entorno positivo que despierta tus habilidades, fomenta la creatividad y fortalece el trabajo en equipo.</p>
+                    </div>
+                </div>
+
+                <!-- Reconocimiento y Recompensas -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Reconocimiento y Recompensas</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Programas de reconocimiento, premios por logros destacados y celebraciones de hitos importantes.</p>
+                    </div>
+                </div>
+
+                <!-- Celebraciones Especiales -->
+                <div class="accordion-card">
+                    <div class="accordion-card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h3>Celebraciones Especiales</h3>
+                        <i class="fas fa-chevron-down accordion-toggle"></i>
+                    </div>
+                    <div class="accordion-card-content">
+                        <p>Festejamos cumpleaños y días importantes como el de la Amistad, la Madre, la Mujer, el Hombre, el Ingeniero y más.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="unete-equipo">
+        <div class="cta-container">
+            <!-- CTA Content -->
+            <div class="cta-content">
+                <h2 class="cta-title">
+                    <span class="cta-title-line">¿Quieres crecer profesionalmente?</span>
+                </h2>
+                
+                <p class="cta-text">
+                    Únete a <strong>Gestión QHSEC</strong> y forma parte de un equipo que transforma la seguridad y la calidad en los entornos laborales.
+                </p>
+                
+                <div class="cta-button-container">
+                    <a href="trabaja-con-nosotros.html" class="cta-button">
+                        <span>Enviar mi CV</span>
+                        <i class="fas fa-paper-plane button-icon"></i>
+                    </a>
+                    <div class="button-afterglow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="contactModalContent">
+                <!-- Content will be loaded dynamically via AJAX -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous"></script>
+
+    <!-- WhatsApp Chat Script -->
+    <script src="whatsapp-chat.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Initialize Bootstrap tooltips for navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+
+                    // Handle navbar scroll effect
+                    const nav = document.querySelector('.navbar#mainNav');
+                    if (nav) {
+                        const handleScroll = () => {
+                            if (window.scrollY > 50) {
+                                nav.classList.add('scrolled');
+                            } else {
+                                nav.classList.remove('scrolled');
+                            }
+                        };
+
+                        // Throttle scroll event for performance
+                        const throttle = (func, limit) => {
+                            let inThrottle;
+                            return (...args) => {
+                                if (!inThrottle) {
+                                    func(...args);
+                                    inThrottle = true;
+                                    setTimeout(() => inThrottle = false, limit);
+                                }
+                            };
+                        };
+
+                        // Set active nav link based on current page
+                        const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                        const currentPath = window.location.pathname.split('/').pop() || 'nosotros.html';
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href').split('/').pop();
+                            if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                                link.classList.add('active');
+                            }
+
+                            // Handle click and keyboard navigation
+                            link.addEventListener('click', (e) => {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            });
+
+                            link.addEventListener('keydown', (e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    if (link.getAttribute('href').startsWith('#')) return;
+                                    e.preventDefault();
+                                    window.location.href = link.getAttribute('href');
+                                }
+                            });
+                        });
+
+                        window.addEventListener('scroll', throttle(handleScroll, 100));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // GSAP Animations
+            if (typeof gsap !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Hero title animation
+                gsap.from('.animate-hero-title', {
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+
+                // Section content animation
+                gsap.from('.animate-section', {
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: '.animate-section',
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+
+                // Card animations
+                gsap.utils.toArray('.animate-card').forEach((item, i) => {
+                    gsap.from(item, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.8,
+                        delay: i * 0.15,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none'
+                        }
+                    });
+                });
+
+                // Timeline animations
+                gsap.utils.toArray('.animate-timeline').forEach((item, i) => {
+                    gsap.from(item, {
+                        opacity: 0,
+                        x: i % 2 === 0 ? 50 : -50,
+                        duration: 1,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 80%',
+                            toggleActions: 'play none none none'
+                        }
+                    });
+                });
+
+                // About section animations
+                gsap.from('.title-word-1', {
+                    duration: 1,
+                    x: -50,
+                    opacity: 0,
+                    ease: "power3.out"
+                });
+                
+                gsap.from('.title-line', {
+                    duration: 1.5,
+                    scaleX: 0,
+                    transformOrigin: "left center",
+                    ease: "expo.out",
+                    delay: 0.6
+                });
+            }
+
+            // Timeline Carousel Functionality
+            const carousel = document.getElementById('timeline-carousel');
+            if (carousel) {
+                const items = carousel.querySelectorAll('.timeline-item');
+                const prevBtn = document.getElementById('prev-btn');
+                const nextBtn = document.getElementById('next-btn');
+                const dotsContainer = document.getElementById('carousel-dots');
+                const progressBar = document.getElementById('timeline-progress');
+                
+                let currentIndex = 0;
+                const itemCount = items.length;
+                
+                // Create dots
+                for (let i = 0; i < itemCount; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => goToItem(i));
+                    dotsContainer.appendChild(dot);
+                }
+                
+                const dots = dotsContainer.querySelectorAll('.dot');
+                
+                // Update active state
+                function updateActiveState() {
+                    items.forEach((item, index) => {
+                        item.classList.remove('active');
+                        dots[index].classList.remove('active');
+                    });
+                    
+                    items[currentIndex].classList.add('active');
+                    dots[currentIndex].classList.add('active');
+                    
+                    // Update progress bar
+                    const progress = (currentIndex / (itemCount - 1)) * 100;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    // Scroll to center the active item
+                    const itemWidth = items[0].offsetWidth + 24; // width + margin
+                    carousel.scrollTo({
+                        left: currentIndex * itemWidth,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update button states
+                    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+                    if (nextBtn) nextBtn.disabled = currentIndex === itemCount - 1;
+                }
+                
+                // Go to specific item
+                function goToItem(index) {
+                    if (index < 0) index = 0;
+                    if (index >= itemCount) index = itemCount - 1;
+                    
+                    currentIndex = index;
+                    updateActiveState();
+                }
+                
+                // Navigation events
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => goToItem(currentIndex - 1));
+                }
+                
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => goToItem(currentIndex + 1));
+                }
+                
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') goToItem(currentIndex - 1);
+                    if (e.key === 'ArrowRight') goToItem(currentIndex + 1);
+                });
+                
+                // Initialize
+                updateActiveState();
+                
+                // Handle window resize
+                window.addEventListener('resize', updateActiveState);
+            }
+
+            // Text animation on scroll
+            const animatedTexts = document.querySelectorAll('.animated-text');
+            
+            const textObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedTexts.forEach(text => {
+                textObserver.observe(text);
+            });
+            
+            // Parallax effect
+            const aboutSection = document.querySelector('.about-section');
+            const parallaxBg = document.querySelector('.parallax-background');
+            
+            if (aboutSection && parallaxBg) {
+                window.addEventListener('scroll', function() {
+                    if (aboutSection.getBoundingClientRect().top < window.innerHeight && 
+                        aboutSection.getBoundingClientRect().bottom > 0) {
+                        const scrollPosition = window.pageYOffset;
+                        const speed = 0.3;
+                        const yPos = -(scrollPosition * speed);
+                        parallaxBg.style.transform = `translate3d(0, ${yPos}px, 0)`;
+                    }
+                });
+            }
+
+            // Team cards animation
+            const teamCards = document.querySelectorAll('.team-card-3d');
+            
+            const teamObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            teamCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                teamObserver.observe(card);
+            });
+            
+            // Add hover effect to header badge
+            const headerBadge = document.querySelector('.header-badge i');
+            if (headerBadge) {
+                headerBadge.addEventListener('mouseenter', () => {
+                    headerBadge.style.transform = 'scale(1.2) rotate(15deg)';
+                });
+                headerBadge.addEventListener('mouseleave', () => {
+                    headerBadge.style.transform = 'scale(1) rotate(0deg)';
+                });
+            }
+
+            // Accordion functionality
+            const accordionCards = document.querySelectorAll('.accordion-card');
+            
+            accordionCards.forEach(card => {
+                const header = card.querySelector('.accordion-card-header');
+                
+                header.addEventListener('click', () => {
+                    // Cerrar todas las demás tarjetas
+                    accordionCards.forEach(otherCard => {
+                        if (otherCard !== card && otherCard.classList.contains('active')) {
+                            otherCard.classList.remove('active');
+                            const otherContent = otherCard.querySelector('.accordion-card-content');
+                            otherContent.style.maxHeight = '0';
+                        }
+                    });
+                    
+                    // Alternar la tarjeta actual
+                    card.classList.toggle('active');
+                    const content = card.querySelector('.accordion-card-content');
+                    
+                    if (card.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    } else {
+                        content.style.maxHeight = '0';
+                    }
+                });
+            });
+            
+            // Abrir la primera tarjeta por defecto
+            if (accordionCards.length > 0) {
+                accordionCards[0].classList.add('active');
+                const firstContent = accordionCards[0].querySelector('.accordion-card-content');
+                firstContent.style.maxHeight = firstContent.scrollHeight + 'px';
+            }
+
+            // Modal content loading and form handling
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    console.log('Cargando contenido de contacto.php...');
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            const modalContent = document.getElementById('contactModalContent');
+                            modalContent.innerHTML = html;
+
+                            // Establecer página origen
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'nosotros.html';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+
+                // Limpiar contenido del modal al cerrar
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

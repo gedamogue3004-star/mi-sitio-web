@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Políticas de Privacidad - Gestión QHSEC</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #6a68a9;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #e9f5dc;
+            --accent: #f8f9fa;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 20px 40px rgba(69, 67, 148, 0.12);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --navbar-height: 80px;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #7aab47 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #454394;
+            line-height: 1.8;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        /* =======================
+           HEADER SECTION
+           ======================= */
+        .privacy-header {
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 0 5rem;
+            margin-top: var(--navbar-height);
+            color: #ffffff;
+            background: linear-gradient(
+                135deg, 
+                var(--primary-dark) 0%, 
+                var(--primary) 50%, 
+                var(--primary-light) 100%
+            );
+        }
+
+        .privacy-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('assets/img/politicasdeprivacidaddd (4).jpg') no-repeat center center;
+            opacity: 0.1;
+            z-index: 0;
+            background-size: cover;
+        }
+
+        .privacy-header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        .privacy-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .privacy-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 400;
+            max-width: 700px;
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+        /* =======================
+           PREMIUM CONTENT SECTION
+           ======================= */
+        .privacy-content {
+            padding: 5rem 0;
+            background: transparent;
+            position: relative;
+        }
+
+        .privacy-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: #ffffff;
+            opacity: 0.05;
+            z-index: -1;
+        }
+
+        .privacy-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: #ffffff;
+            padding: 4rem;
+            margin-top: -80px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .privacy-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: #ffffff;
+            z-index: 0;
+        }
+
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(69, 67, 148, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Premium Sections */
+        .privacy-section {
+            margin-bottom: 4rem;
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(69, 67, 148, 0.08);
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 120px;
+            transition: var(--transition);
+        }
+
+        .privacy-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .privacy-section:hover::before {
+            opacity: 1;
+        }
+
+        .privacy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(69, 67, 148, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: left;
+        }
+
+        .section-content {
+    padding-left: 0;
+}
+
+.section-content p {
+    margin-bottom: 1.5rem;
+    color: #6c757d;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.section-content h4 {
+    color: #454394;
+    font-size: 1.25rem; /* Puedes ajustar el tamaño si lo necesitas */
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .info-list li {
+            margin-bottom: 1rem;
+            padding-left: 2.5rem;
+            position: relative;
+            font-size: 1.05rem;
+            color: #6c757d;
+        }
+
+        .info-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--secondary-light) 0%, #f1f8e9 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 5px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Cpath fill='%238cc053' fill-opacity='0.1' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .highlight-card p {
+            margin: 0;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .highlight-card strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Premium Badge Container */
+        .badge-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+
+        .custom-badge {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .custom-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(69, 67, 148, 0.03) 0%, rgba(140, 192, 83, 0.03) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .custom-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(69, 67, 148, 0.15);
+            border-color: var(--primary-light);
+        }
+
+        .custom-badge:hover::before {
+            opacity: 1;
+        }
+
+        .badge-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Premium Contact Grid */
+        .contact-grid {
+            display: grid;
+           grid-template-columns: repeat(2, 1fr);
+
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(69, 67, 148, 0.05) 0%, rgba(140, 192, 83, 0.05) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(69, 67, 148, 0.15);
+            border-color: var(--primary-light);
+        }
+
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 20px rgba(69, 67, 148, 0.25);
+        }
+
+        .contact-details {
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .contact-type {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Floating Action Button */
+        .floating-nav {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .floating-nav-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(69, 67, 148, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .floating-nav-btn:hover {
+            transform: translateY(-5px) rotate(90deg);
+            box-shadow: 0 15px 40px rgba(69, 67, 148, 0.4);
+        }
+
+        .floating-nav-content {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+            min-width: 250px;
+        }
+
+        .floating-nav.open .floating-nav-content {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =======================
+           RESPONSIVE ADJUSTMENTS
+           ======================= */
+        @media (max-width: 1200px) {
+            .privacy-container {
+                padding: 3rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .privacy-container {
+                padding: 2.5rem;
+            }
+            
+            .floating-nav {
+                display: block;
+            }
+            
+            .privacy-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-header {
+                padding: 6rem 0 4rem;
+            }
+            
+            .privacy-title {
+                font-size: 2.2rem;
+            }
+            
+            .privacy-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .privacy-container {
+                padding: 2rem;
+                margin-top: -60px;
+                border-radius: 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: center;
+            }
+            
+            .section-icon {
+                margin-bottom: 1.5rem;
+                margin-right: 0;
+            }
+            
+            .contact-grid, .badge-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .privacy-section {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .privacy-container {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+                text-align: left;
+            }
+            
+            .contact-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .info-list li {
+                padding-left: 2rem;
+            }
+            
+            .privacy-title {
+                font-size: 2rem;
+            }
+            
+            .last-updated {
+                font-size: 0.85rem;
+                padding: 0.6rem 1.2rem;
+            }
+            
+            .floating-nav {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+            
+            .floating-nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px;
+        }
+        
+        /* Animation for section appearance */
+        .privacy-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .privacy-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Header Section -->
+    <section class="privacy-header">
+        <div class="container">
+            <div class="header-content">         
+                <h1 class="privacy-title">Políticas de Privacidad</h1>
+                <p class="privacy-subtitle">En Gestión QHSEC respetamos tu privacidad y estamos comprometidos con la protección de tus datos personales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="privacy-content">
+        <div class="container">
+            <div class="privacy-container">
+                <div class="last-updated">
+                    <i class="fas fa-calendar-alt me-2"></i>Última actualización: Octubre 2025
+                </div>
+                
+                <!-- Section 1 -->
+                <div id="section1" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h2 class="section-title">Información que recopilamos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Al interactuar con nuestros servicios, podemos solicitar los siguientes datos personales:</p>
+                        <ul class="info-list">
+                            <li>Nombres y apellidos completos</li>
+                            <li>Número de documento de identidad (DNI, Carnet de Extranjería, Pasaporte)</li>
+                            <li>Dirección completa</li>
+                            <li>Teléfono de contacto</li>
+                            <li>Correo electrónico</li>
+                            <li>Información de la empresa (nombre, dirección, rubro)</li>
+                            <li>Detalles de servicios contratados o solicitados</li>
+                            <li>Información relacionada con reclamos o quejas presentadas</li>
+                            <li>Números de seguimiento de reclamos (formato: REC/QUE-AAAAMMDD-NNNN)</li>
+                        </ul>
+                        <div class="highlight-card">
+                            <p><strong>Importante:</strong> No solicitamos información sensible, como datos financieros, contraseñas o información confidencial no relacionada con nuestros servicios.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div id="section2" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h2 class="section-title">Finalidad del tratamiento de datos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Los datos recopilados serán utilizados únicamente para:</p>
+                        <ul class="info-list">
+                            <li>Brindar información sobre nuestros servicios de consultoría QHSEC</li>
+                            <li>Contactarte para responder consultas, solicitudes o requerimientos específicos</li>
+                            <li>Elaborar propuestas o cotizaciones personalizadas según tus necesidades</li>
+                            <li>Gestionar la relación contractual y/o comercial contigo</li>
+                            <li>Gestionar reclamos y quejas a través de nuestro Libro de Reclamaciones virtual</li>
+                            <li>Generar números de seguimiento únicos para cada solicitud (REC/QUE-AAAAMMDD-NNNN)</li>
+                            <li>Enviar comunicaciones relevantes sobre actualizaciones normativas o servicios</li>
+                            <li>Cumplir obligaciones legales y normativas aplicables en el sector</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div id="section3" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h2 class="section-title">Confidencialidad y protección</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Tus datos serán tratados con estricta confidencialidad. Hemos implementado medidas de seguridad administrativas, técnicas y físicas para proteger tu información frente a accesos no autorizados, pérdidas o alteraciones.</p>
+                        <p>Nuestro personal está capacitado en el manejo adecuado de información confidencial y suscribe acuerdos de confidencialidad que garantizan la protección de tus datos.</p>
+                        <p>Para el libro de reclamaciones, utilizamos:</p>
+                        <div class="badge-container">
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-lock"></i></div>
+                                Números de seguimiento únicos con formato específico
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-check-circle"></i></div>
+                                Comunicación segura vía correo electrónico
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-road"></i></div>
+                                Registro de solicitudes con trazabilidad completa
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-shield-virus"></i></div>
+                                Protección de datos mediante encriptación
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div id="section4" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h2 class="section-title">Compartición de datos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Gestión QHSEC no vende, alquila ni comparte tus datos personales con terceros, salvo que:</p>
+                        <ul class="info-list">
+                            <li>Exista obligación legal o requerimiento de autoridades competentes</li>
+                            <li>Sea necesario para la prestación de un servicio con aliados estratégicos, quienes estarán igualmente sujetos a deberes de confidencialidad</li>
+                            <li>Se requiera para procesos de certificación o auditoría con entidades certificadoras</li>
+                            <li>Sea necesario para el seguimiento de reclamos ante las autoridades competentes</li>
+                        </ul>
+                        <p>En todos los casos, garantizamos que el tratamiento de datos se realice bajo los más altos estándares de seguridad y confidencialidad.</p>
+                    </div>
+                </div>
+
+                <!-- Section 5 -->
+                <div id="section5" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h2 class="section-title">Derechos de los titulares de datos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>De acuerdo con la Ley de Protección de Datos Personales (Ley N° 29733) y su reglamento, tienes derecho a:</p>
+                        
+                        <h4>Acceso a la información</h4>
+                        <p>Solicitar información sobre el tratamiento de tus datos personales, incluyendo el estado de tus reclamos a través de tu número de seguimiento.</p>
+                        
+                        <h4>Rectificación</h4>
+                        <p>Solicitar la actualización o rectificación de tus datos cuando sean inexactos o incompletos.</p>
+                        
+                        <h4>Cancelación</h4>
+                        <p>Solicitar la eliminación de tus datos personales cuando considers que no son necesarios para las finalidades que justificaron su obtención.</p>
+                        
+                        <h4>Oposición</h4>
+                        <p>Oponerte al tratamiento de tus datos personales por motivos fundados y legítimos.</p>
+                        
+                        <h4>Revocación del consentimiento</h4>
+                        <p>Revocar en cualquier momento el consentimiento otorgado para el uso de tus datos.</p>
+                        
+                        <h4>Para ejercer estos derechos, puedes comunicarte con nosotros a través de:</h4>
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-type">Teléfono</div>
+                                    <a href="tel:+51941722496">+51 941 722 496</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-type">Correo electrónico</div>
+                                    <a href="mailto:comercialqhsec@gmail.com">comercialqhsec@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-type">Libro de Reclamaciones</div>
+                                    <a href="libro-reclamaciones.html">Presentar reclamo o queja</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <div class="contact-type">Dirección</div>
+                                    Av. Malachowski 218, San Borja, Lima, Perú
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6 -->
+                <div id="section6" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h2 class="section-title">Conservación de datos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Conservaremos tus datos personales únicamente por el tiempo necesario para cumplir con los fines antes mencionados, salvo que la normativa exija un plazo mayor. Los plazos específicos de conservación son:</p>
+                        <ul class="info-list">
+                            <li><strong>Datos de contacto para consultas:</strong> 2 años desde el último contacto</li>
+                            <li><strong>Información para cotizaciones:</strong> 3 años desde la última interacción</li>
+                            <li><strong>Datos de clientes activos:</strong> Durante la vigencia del contrato más 5 años posteriores</li>
+                            <li><strong>Registros de reclamos y quejas:</strong> 5 años desde su resolución</li>
+                            <li><strong>Números de seguimiento de reclamos:</strong> Archivados permanentemente para referencia histórica</li>
+                            <li><strong>Información requerida por normativas específicas:</strong> Según los plazos establecidos por cada regulación</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 7 -->
+                <div id="section7" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h2 class="section-title">Libro de Reclamaciones</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Nuestro Libro de Reclamaciones virtual cumple con lo establecido en el Código de Protección y Defensa del Consumidor (Ley N.° 29571) y garantiza:</p>
+                        <div class="badge-container">
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-fingerprint"></i></div>
+                                Generación automática de números de seguimiento únicos
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-bolt"></i></div>
+                                Confirmación inmediata vía correo electrónico
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-map-marked-alt"></i></div>
+                                Trazabilidad completa de cada solicitud
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-stopwatch"></i></div>
+                                Respuesta dentro de los 30 días calendario
+                            </div>
+                            <div class="custom-badge">
+                                <div class="badge-icon"><i class="fas fa-user-shield"></i></div>
+                                Protección de datos bajo esta política
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 8 -->
+                <div id="section8" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h2 class="section-title">Cambios en la política</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Gestión QHSEC se reserva el derecho de modificar esta Política de Privacidad en cualquier momento. Cualquier cambio será comunicado a través de nuestra página web y, cuando sea significativo, te notificaremos por correo electrónico.</p>
+                        <p>Te recomendamos revisar periódicamente esta página para estar informado sobre cualquier actualización.</p>
+                    </div>
+                </div>
+
+                <!-- Section 9 -->
+                <div id="section9" class="privacy-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h2 class="section-title">Autoridad Nacional de Protección de Datos</h2>
+                    </div>
+                    <div class="section-content">
+                        <p>Si consideras que tus derechos de protección de datos han sido vulnerados, puedes presentar una reclamación ante la Autoridad Nacional de Protección de Datos Personales.</p>
+                        <p>Para más información, visita: <a href="https://www.gob.pe/minjus" target="_blank" class="text-primary">www.gob.pe/minjus</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Activate navigation based on scroll position
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            const sections = document.querySelectorAll('.privacy-section');
+            const floatingNavBtn = document.querySelector('.floating-nav-btn');
+            const floatingNav = document.querySelector('.floating-nav');
+            
+            // Make sections visible with animation
+            setTimeout(() => {
+                sections.forEach(section => {
+                    section.classList.add('visible');
+                });
+            }, 100);
+            
+            // Update active nav link on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+            });
+            
+            // Smooth scroll for navigation links
+            const navLinks = document.querySelectorAll('.floating-nav-content a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close floating nav on mobile
+                    if (window.innerWidth < 992) {
+                        floatingNav.classList.remove('open');
+                    }
+                });
+            });
+            
+            // Toggle floating navigation
+            if (floatingNavBtn) {
+                floatingNavBtn.addEventListener('click', function() {
+                    floatingNav.classList.toggle('open');
+                });
+            }
+            
+            // Close floating nav when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!floatingNav.contains(e.target) && floatingNav.classList.contains('open')) {
+                    floatingNav.classList.remove('open');
+                }
+            });
+        });
+
+        // Script mejorado para cargar navbar y footer
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cargar Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Inicializar tooltips de Bootstrap en navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, {
+                        trigger: 'hover focus',
+                        container: 'body'
+                    }));
+
+                    // Efecto de scroll en navbar
+                    const nav = document.querySelector('.navbar#mainNav');
+                    if (nav) {
+                        const handleScroll = () => {
+                            if (window.scrollY > 50) {
+                                nav.classList.add('scrolled');
+                            } else {
+                                nav.classList.remove('scrolled');
+                            }
+                        };
+
+                        // Throttle para scroll
+                        const throttle = (func, limit) => {
+                            let inThrottle;
+                            return (...args) => {
+                                if (!inThrottle) {
+                                    func(...args);
+                                    inThrottle = true;
+                                    setTimeout(() => inThrottle = false, limit);
+                                }
+                            };
+                        };
+
+                        // Activar enlace actual
+                        const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                        const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href').split('/').pop();
+                            if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                                link.classList.add('active');
+                            }
+
+                            link.addEventListener('click', (e) => {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            });
+
+                            link.addEventListener('keydown', (e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    if (link.getAttribute('href').startsWith('#')) return;
+                                    e.preventDefault();
+                                    window.location.href = link.getAttribute('href');
+                                }
+                            });
+                        });
+
+                        window.addEventListener('scroll', throttle(handleScroll, 100));
+                        handleScroll(); // Ejecutar una vez al cargar
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML =
+                        '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Cargar Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML =
+                        '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Cargar WhatsApp Chat Script
+            const waScript = document.createElement('script');
+            waScript.src = 'whatsapp-chat.js';
+            document.body.appendChild(waScript);
+        });
+    </script>
+</body>
+</html>

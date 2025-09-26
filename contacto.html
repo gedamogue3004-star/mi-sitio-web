@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contáctanos en Gestión QHSEC para soluciones en calidad, seguridad y salud ocupacional. Estamos ubicados en Av. Malachowski 218, San Borja, Lima, Perú.">
+    <meta name="keywords" content="Gestión QHSEC, contacto, calidad, seguridad, salud ocupacional, Lima, Perú">
+    <meta name="author" content="Gestión QHSEC">
+    <meta property="og:title" content="Gestión QHSEC - Contacto">
+    <meta property="og:description" content="Contáctanos para soluciones integrales en calidad, seguridad y salud ocupacional en Perú.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gestionqhsec.com/contacto">
+    <meta property="og:image" content="assets/img/logo.png">
+    <title>Gestión QHSEC - Contacto</title>
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQov1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous">
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #454394;
+            --primary-light: #5f5da6;
+            --primary-dark: #343276;
+            --secondary: #8cc053;
+            --secondary-light: #a5d36e;
+            --secondary-dark: #6a9c3f;
+            --text-dark: #1a1a1a;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease-in-out;
+            --navbar-height: 80px;
+            --white: #ffffff;
+            --black: #000000;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --overlay: radial-gradient(circle at 50% 50%, rgba(69, 67, 148, 0.4) 0%, rgba(52, 50, 118, 0.8) 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Navbar Styles */
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--secondary);
+            color: var(--white);
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.2);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.3);
+            color: var(--white);
+        }
+
+        .gq-navbar__btn-contact:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(140, 192, 83, 0.25);
+        }
+
+        .gq-navbar__btn-pulse {
+            animation: gq-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes gq-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler { display: block; }
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-light);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: var(--shadow-sm);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+            .gq-navbar__collapse.gq-show { display: flex; }
+            .gq-navbar__nav { flex-direction: column; width: 100%; gap: 0; }
+            .gq-navbar__nav-link { padding: 0.75rem 1rem; text-align: center; font-size: 0.95rem; width: 100%; }
+            .gq-navbar__actions { flex-direction: column; align-items: center; gap: 1rem; margin-left: 0; padding-top: 1rem; width: 100%; }
+            .gq-navbar__btn-contact { width: 100%; padding: 0.75rem 1.5rem; font-size: 0.9rem; justify-content: center; }
+        }
+
+        @media (max-width: 767.98px) {
+            .gq-navbar__logo-img { height: 50px; }
+            .gq-navbar__nav-link { font-size: 0.9rem; padding: 0.6rem 1rem; }
+        }
+
+        @media (max-width: 575.98px) {
+            .gq-navbar__logo-img { height: 45px; }
+            .gq-navbar__nav-link { font-size: 0.85rem; padding: 0.5rem 0.75rem; }
+            .gq-navbar__btn-contact { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            .gq-navbar__toggler-text { font-size: 0.9rem; }
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1516387938699-a93567ec168e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center;
+            background-size: cover;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 0;
+            overflow: hidden;
+            margin-top: var(--navbar-height);
+
+        }
+
+        .contact-hero .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+            z-index: 1;
+        }
+
+        .contact-hero .hero-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 1.5rem;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            font-weight: 800;
+            color: var(--white);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .contact-hero .hero-lead {
+            font-family: 'Poppins', sans-serif;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: clamp(1.1rem, 2vw, 1.75rem);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .contact-btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(69, 67, 148, 0.4);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-btn-primary:hover {
+            background-color: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(140, 192, 83, 0.5);
+            color: var(--white);
+        }
+
+        /* Enhanced Contact Section */
+        .enhanced-contact-section {
+            position: relative;
+            padding: 5rem 0;
+            background: #ffffff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .header-badge {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            animation: rotate 15s linear infinite;
+        }
+
+        .header-badge i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            z-index: 2;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header span {
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+
+        
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(69, 67, 148, 0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            text-align: center;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(140, 192, 83, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .info-card:hover .card-icon {
+            background: var(--secondary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-list, .schedule-list, .email-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-item, .schedule-item, .email-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            background: rgba(248, 249, 250, 0.7);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .contact-item:hover, .email-item:hover {
+            background: rgba(140, 192, 83, 0.1);
+            transform: translateX(5px);
+        }
+
+        .item-icon, .email-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .item-content, .email-content {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: calc(100% - 60px);
+        }
+
+        .item-main, .email-address {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .item-label, .email-purpose {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .schedule-item {
+            background: rgba(69, 67, 148, 0.05);
+        }
+
+        .schedule-item i {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: var(--secondary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .schedule-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .schedule-days {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-time {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .email-card {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-card .info-card {
+            background: transparent;
+            box-shadow: none;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .email-card .card-icon {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .email-card h3 {
+            color: var(--white);
+        }
+
+        .email-card .email-item {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .email-card .email-icon {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .email-card .item-main, 
+        .email-card .email-address {
+            color: var(--white);
+        }
+
+        .email-card .item-label,
+        .email-card .email-purpose {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Form and Map Section */
+        .combined-section {
+            padding: 4rem 0;
+            background: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .combined-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .form-container {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            flex: 0 0 700px;
+            max-width: 700px;
+            min-height: 620px; /* Igual al mapa para consistencia visual */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .form-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label.required::after {
+            content: " *";
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(69, 67, 148, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(69, 67, 148, 0.3);
+        }
+
+        .map-container {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            flex: 0 0 700px;
+            max-width: 700px;
+        }
+
+        .map-header {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .map-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .map-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 620px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-300);
+        }
+
+        .location-map {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .company-info {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--gray-100);
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .info-icon {
+            color: var(--primary);
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            margin-top: 0.2rem;
+        }
+
+        .info-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* CTA Premium Section */
+        .cta-premium {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('assets/img/services/colegas-con-equipo-de-seguridad-mostrando-signo-ok.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .cta-premium::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--overlay);
+            z-index: 1;
+        }
+
+        .cta-particles,
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .element-1 { width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s; }
+        .element-2 { width: 60px; height: 60px; bottom: 30%; right: 15%; animation-delay: 2s; }
+        .element-3 { width: 80px; height: 80px; top: 60%; left: 20%; animation-delay: 4s; }
+
+        .cta-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .title-line:nth-child(1) { animation-delay: 0.3s; }
+        .title-line:nth-child(2) { animation-delay: 0.6s; }
+        .title-line:nth-child(3) { animation-delay: 0.9s; }
+
+        .title-highlight {
+            color: #8CC053;
+            position: relative;
+            display: inline-block;
+        }
+
+        .title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        .cta-subtitle {
+            font-size: clamp(1rem, 2.2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 1.2s forwards;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+            text-align: center;
+            flex: 1 1 150px;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 1.5s; }
+        .stat-item:nth-child(2) { animation-delay: 1.8s; }
+        .stat-item:nth-child(3) { animation-delay: 2.1s; }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 2.4s forwards;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+            box-shadow: 0 5px 20px rgba(140, 192, 83, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(140, 192, 83, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+.form-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f5f7ff; /* fondo claro suave */
+    color: #454394; /* color de letra según lo indicado */
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    margin-top: 1.2rem;
+    border-left: 4px solid #8cc053; /* acento con el color verde */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.form-note i {
+    color: #8cc053; /* ícono en verde */
+    font-size: 1.2rem;
+}
+
+        /* Modal */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            background-color: #ffffff;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 1.5rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            background-color: #ffffff;
+        }
+
+        .form-control {
+            border: 1px solid var(--text-muted);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            padding: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+            outline: none;
+        }
+
+        .form-floating > label {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary-color);
+        }
+
+        .invalid-feedback {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #dc3545;
+        }
+
+        .modal-footer .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #ffffff;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(69, 67, 148, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+            width: 1.5em;
+            height: 1.5em;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        #submitSuccessMessage, #submitErrorMessage {
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border: 1px solid var(--text-muted);
+            font-family: 'Inter', sans-serif;
+        }
+
+        #submitSuccessMessage .text-success {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        #submitErrorMessage .text-danger {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            background-color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(69, 67, 148, 0.25);
+            outline: none;
+        }
+
+        .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+            width: 1.5em;
+            height: 1.5em;
+            transition: var(--transition);
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, 20px) rotate(180deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .contact-hero h1 { font-size: 3.5rem; }
+            .contact-hero .hero-lead { font-size: 1.5rem; }
+            .combined-container { gap: 2rem; padding: 0 1.5rem; }
+            .form-container, .map-container { flex: 0 0 600px; max-width: 600px; }
+            .map-wrapper { height: 500px; }
+            .form-container { min-height: 500px; }
+            .contact-layout { gap: 1.5rem; }
+        }
+
+        @media (max-width: 992px) {
+            .contact-hero { min-height: 60vh; }
+            .contact-hero h1 { font-size: 3rem; }
+            .contact-hero .hero-lead { font-size: 1.3rem; }
+            .contact-btn-primary { padding: 0.875rem 2rem; font-size: 1.1rem; }
+            .combined-container { flex-direction: column; gap: 2rem; }
+            .form-container, .map-container { flex: 1 0 auto; max-width: 100%; }
+            .map-wrapper { height: 400px; }
+            .form-container { min-height: 400px; }
+            .form-row { grid-template-columns: 1fr; gap: 1rem; }
+            .contact-layout { grid-template-columns: 1fr; gap: 2rem; max-width: 600px; margin: 0 auto 3rem; }
+            .cta-title { font-size: clamp(2rem, 6vw, 3.5rem); }
+            .cta-stats { gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero { min-height: 50vh; }
+            .contact-hero h1 { font-size: 2.5rem; }
+            .contact-hero .hero-lead { font-size: 1.2rem; }
+            .contact-btn-primary { padding: 0.75rem 1.8rem; font-size: 1rem; }
+            .combined-section { padding: 3rem 0; }
+            .combined-container { padding: 0 1rem; }
+            .form-container, .map-container { padding: 1.5rem; }
+            .form-title { font-size: 1.8rem; }
+            .form-subtitle { font-size: 1rem; }
+            .map-title { font-size: 1.6rem; }
+            .map-wrapper { height: 350px; }
+            .form-container { min-height: 350px; }
+            .submit-btn { padding: 1rem 2rem; font-size: 1rem; }
+            .cta-stats { flex-direction: column; align-items: center; gap: 1.5rem; }
+            .stat-number { font-size: 2rem; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .btn { padding: 1rem 2rem; font-size: 1rem; width: 100%; max-width: 300px; }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero { min-height: 45vh; }
+            .contact-hero h1 { font-size: 2.2rem; }
+            .contact-hero .hero-lead { font-size: 1.1rem; }
+            .contact-btn-primary { padding: 0.65rem 1.5rem; font-size: 0.95rem; }
+            .combined-section { padding: 2rem 0; }
+            .combined-container { padding: 0 0.5rem; }
+            .form-container, .map-container { padding: 1rem; }
+            .form-title { font-size: 1.5rem; }
+            .form-subtitle { font-size: 0.9rem; }
+            .map-title { font-size: 1.4rem; }
+            .map-wrapper { height: 250px; }
+            .form-container { min-height: 250px; }
+            .submit-btn { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+            .form-group input, .form-group select, .form-group textarea { padding: 0.6rem 0.8rem; font-size: 0.95rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .section-subtitle { font-size: 1rem; }
+            .info-card { padding: 1.8rem 1.5rem; }
+            .card-icon { width: 60px; height: 60px; font-size: 1.6rem; margin-bottom: 1.2rem; }
+            .info-card h3 { font-size: 1.3rem; }
+            .contact-item, .schedule-item, .email-item { padding: 0.8rem 1rem; }
+            .item-icon, .schedule-item i, .email-icon { width: 40px; height: 40px; min-width: 40px; font-size: 1rem; margin-right: 0.8rem; }
+            .item-main, .email-address { font-size: 1rem; }
+            .cta-title { font-size: 1.8rem; }
+            .cta-subtitle { font-size: 0.95rem; }
+            .cta-stats { gap: 1rem; }
+            .element { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <header class="contact-hero" aria-labelledby="contact-hero-title">
+        <div class="hero-overlay"></div>
+        <div class="hero-container px-4 px-lg-5 text-center">
+            <h1 id="contact-hero-title" class="mb-4 animate-hero-title">Contáctanos</h1>
+            <p class="hero-lead mb-5 animate-hero-title">
+                Soluciones en calidad, seguridad y salud ocupacional.
+            </p>
+            <a href="#contactModal" class="contact-btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="fas fa-envelope me-2"></i> Escríbenos
+            </a>
+        </div>
+    </header>
+
+    <!-- Contact Info Section -->
+<section class="enhanced-contact-section" id="contacto-info">
+    <div class="bg-elements"></div>
+    <div class="container">
+        <div class="section-header">
+            <div class="header-badge">
+                <div class="badge-circle"></div>
+                <i class="fas fa-headset"></i>
+            </div>
+            <h2>Contáctanos <span>Ahora</span></h2>
+            <p class="section-subtitle">Estamos disponibles para responder todas tus consultas</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-layout">
+            <!-- Líneas Directas -->
+            <div class="info-card animate-card">
+                <div class="card-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3>Líneas Directas</h3>
+                <div class="contact-list">
+                    <a href="tel:+51941722518" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">+51 941 722 518</span>
+                            <span class="item-label">Asesor Comercial</span>
+                        </div>
+                    </a>
+                    <a href="tel:+51949146690" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">+51 949 146 690</span>
+                            <span class="item-label">Soporte Técnico</span>
+                        </div>
+                    </a>
+                    <a href="tel:+51941722496" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">+51 941 722 496</span>
+                            <span class="item-label">Consultas Generales</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Horario de Atención -->
+            <div class="info-card animate-card">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Horario de Atención</h3>
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="schedule-info">
+                            <span class="schedule-days">Lunes a Viernes</span>
+                            <span class="schedule-time">8:15 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="schedule-info">
+                            <span class="schedule-days">Sábados</span>
+                            <span class="schedule-time">9:00 AM - 1:00 PM</span>
+                        </div>
+                    </div>
+                    <div class="schedule-item">
+                        <i class="fas fa-calendar-day"></i>
+                        <div class="schedule-info">
+                            <span class="schedule-days">Domingos</span>
+                            <span class="schedule-time">No atendemos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Correos Directos -->
+            <div class="info-card animate-card">
+                <div class="card-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <h3>Escríbenos Directamente</h3>
+                <div class="contact-list">
+                    <a href="mailto:asesorventas1@gestionqhsec.com" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">asesorventas1@gestionqhsec.com</span>
+                            <span class="item-label">Ventas y Cotizaciones</span>
+                        </div>
+                    </a>
+                    <a href="mailto:comercialqhsec@gmail.com" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">comercialqhsec@gmail.com</span>
+                            <span class="item-label">Área Comercial</span>
+                        </div>
+                    </a>
+                    <a href="mailto:gestionqhsec@gmail.com" class="contact-item">
+                        <div class="item-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="item-content">
+                            <span class="item-main">gestionqhsec@gmail.com</span>
+                            <span class="item-label">Información General</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Form and Map Section -->
+    <section class="combined-section animate-section" id="contacto-mapa">
+        <div class="combined-container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h3 class="form-title">Solicita tu Cotización</h3>
+                    <p class="form-subtitle">Completa el formulario y un especialista se contactará contigo en menos de 24 horas.</p>
+                </div>
+                <form id="contactForm" class="contact-form" action="send-email.php" method="POST" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ruc">RUC de la empresa</label>
+                            <input type="text" id="ruc" name="ruc" placeholder="Ingresa el RUC de tu empresa">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Nombre de la empresa</label>
+                            <input type="text" id="company" name="company" placeholder="Nombre de tu empresa">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="required">Nombre completo</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="required">Teléfono</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Número telefónico" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="required">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service_description" class="required">Describe el servicio que necesitas</label>
+                        <textarea id="service_description" name="service_description" maxlength="500" placeholder="Describe brevemente tu proyecto o consulta..." required></textarea>
+                    </div>
+                    <input type="hidden" id="source_page" name="source_page" value="contacto.html">
+                    <div id="submitSuccessMessage" class="mt-3 d-none text-success text-center">
+                        <strong>¡Mensaje enviado con éxito!</strong><br>Te contactaremos pronto.
+                    </div>
+                    <div id="submitErrorMessage" class="mt-3 d-none text-danger text-center">
+                        <strong>Error al enviar el mensaje</strong><br><span class="error-message"></span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" id="submitButton">
+                            <span class="btn-text">Solicitar Cotización</span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        </button>
+                        <div class="form-note">
+                            <i class="fas fa-clock"></i>
+                            <span>Nos comprometemos a responder en máximo <strong>4 horas hábiles</strong></span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="map-container">
+                <div class="map-header">
+                    <h3 class="map-title">Nuestras Oficinas</h3>
+                    <p class="map-subtitle">Estamos ubicados en San Borja, Lima</p>
+                </div>
+                <div class="map-wrapper">
+                    <iframe class="location-map" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.0159725404155!2d-77.00617872401953!3d-12.111058943102993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c7e6b941a3a7%3A0x115e747fdd07224a!2sGESTI%C3%93N%20QHSEC!5e0!3m2!1ses!2spe!4v1750884277420!5m2!1ses!2spe"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="company-info">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="info-text"><strong>Dirección:</strong> Av. Ricardo Malachowski 218, San Borja 15036</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-text"><strong>Horario:</strong> Lun - Vie: 8:00 am - 6:00 pm / Sáb: 9:00 am - 1:00 pm</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <div class="info-text"><strong>Teléfono:</strong> +51 941 722 518</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Premium Section -->
+    <section class="cta-premium animate-section">
+        <div class="cta-particles" id="cta-particles"></div>
+        <div class="floating-elements">
+        </div>
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2 class="cta-title">
+                    <span class="title-line">Protege a tu equipo</span>
+                    <span class="title-line">y evita sanciones.</span>
+                    <span class="title-highlight">¡Contáctanos!</span>
+                </h2>
+                <div class="cta-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="700">0</div>
+                        <div class="stat-label">Clientes Satisfechos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="13">0</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="6580">0</div>
+                        <div class="stat-label">Monitoreos Completados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" id="contactModalContent">
+                <!-- Content loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous"></script>
+    <script src="whatsapp-chat.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Navbar Loading
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+                    const nav = document.querySelector('.navbar#mainNav');
+                    const handleScroll = () => {
+                        if (window.scrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+                    };
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return (...args) => {
+                            if (!inThrottle) {
+                                func(...args);
+                                inThrottle = true;
+                                setTimeout(() => inThrottle = false, limit);
+                            }
+                        };
+                    };
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href').split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+                    window.addEventListener('scroll', throttle(handleScroll, 100));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+
+            // Footer Loading
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from('.animate-hero-title', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                ease: 'power3.out'
+            });
+
+            // Particles.js
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('cta-particles', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#ffffff" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.1, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: { enable: false },
+                        move: {
+                            enable: true,
+                            speed: 1,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out"
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "repulse" },
+                            onclick: { enable: true, mode: "push" }
+                        }
+                    }
+                });
+            }
+
+            // Modal Handling
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            document.getElementById('contactModalContent').innerHTML = html;
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'index.php';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+
+            // Success/Error Messages
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success')) {
+                const successMessage = document.querySelector('#submitSuccessMessage');
+                if (successMessage) successMessage.classList.remove('d-none');
+                setTimeout(() => successMessage.classList.add('d-none'), 3000);
+            } else if (urlParams.get('error')) {
+                const errorMessage = document.querySelector('#submitErrorMessage');
+                if (errorMessage) errorMessage.classList.remove('d-none');
+                setTimeout(() => errorMessage.classList.add('d-none'), 3000);
+            }
+
+            // Stats Counter Animation
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            statNumbers.forEach(stat => {
+                if (stat) observer.observe(stat);
+            });
+            function animateCounter(element) {
+                const target = parseInt(element.getAttribute('data-count'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        clearInterval(timer);
+                        current = target;
+                    }
+                    element.textContent = Math.floor(current);
+                }, 16);
+            }
+        });
+    </script>
+</body>
+</html>

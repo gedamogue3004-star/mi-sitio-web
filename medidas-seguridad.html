@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementación de Medidas de Seguridad | Consultoría QHSEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #454394;
+        --primary-light: #5f5da6;
+        --primary-dark: #343276;
+        --secondary: #8cc053;
+        --secondary-light: #a5d36e;
+        --secondary-dark: #6a9c3f;
+        --light: #ffffff;
+        --dark: #1a1a1a;
+        --text: #333333;
+        --text-light: #6c757d;
+        --gray-100: #f8f9fa;
+        --gray-200: #e9ecef;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 15px 40px rgba(69, 67, 148, 0.15);
+        --transition: all 0.3s ease;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .service-hero {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+        color: white;
+        padding: 6rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('assets/img/services/Implementación de Medidas de Seguridad (1).jpg');
+        opacity: 0.1;
+        background-size: cover;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb-item a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb-item a:hover {
+        color: var(--secondary);
+    }
+
+    .breadcrumb-item.active {
+        color: var(--secondary);
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .service-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        color: #ffffff;
+    }
+
+    .service-subtitle {
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        margin-bottom: 2.5rem;
+        opacity: 0.9;
+        max-width: 100%;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    /* Botón flotante para subir */
+        .scroll-to-top {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8cc053;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.4);
+        }
+
+/* ===== ACCIONES/BOTONES ===== */
+        .gq-navbar__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        .gq-navbar__btn-contact {
+            background: var(--gq-secondary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            transition: var(--gq-transition);
+            box-shadow: 0 4px 12px rgba(140, 192, 83, 0.2);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:hover {
+            background: var(--gq-secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(140, 192, 83, 0.3);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .gq-navbar__btn-contact:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(140, 192, 83, 0.25);
+        }
+
+        .gq-navbar__btn-pulse {
+            animation: gq-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes gq-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== MENÚ COLAPSABLE (MÓVIL) ===== */
+        .gq-navbar__collapse {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991.98px) {
+            .gq-navbar__toggler {
+                display: block;
+            }
+
+            .gq-navbar__collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--gq-nav-bg);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+                box-shadow: var(--gq-nav-shadow);
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            .gq-navbar__collapse.gq-show {
+                display: flex;
+            }
+
+            .gq-navbar__nav {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+
+            .gq-navbar__nav-link {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                font-size: 0.95rem;
+                width: 100%;
+            }
+
+            .gq-navbar__actions {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                margin-left: 0;
+                padding-top: 1rem;
+                width: 100%;
+            }
+
+            .gq-navbar__btn-contact {
+                width: 100%;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .gq-navbar__logo-img {
+                height: 50px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .gq-navbar__logo-img {
+                height: 45px;
+            }
+
+            .gq-navbar__nav-link {
+                font-size: 0.85rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .gq-navbar__btn-contact {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .gq-navbar__toggler-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Botón primario personalizado */
+.btn-primary-custom {
+    background-color: #8cc053 !important;
+    border-color: #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important; /* evita desajuste vertical */
+}
+
+.btn-primary-custom:hover {
+    background-color: #6a9c3f !important;
+    border-color: #6a9c3f !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 25px rgba(140, 192, 83, 0.3) !important;
+}
+
+/* Botón outline personalizado */
+.btn-outline-light-custom {
+    border: 2px solid #8cc053 !important;
+    color: #ffffff !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    min-height: 3.5rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+}
+
+.btn-outline-light-custom:hover {
+    border-color: #6a9c3f !important;
+    background-color: #8cc053 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+}
+
+    /* Stats Section */
+        .stats-section {
+            padding: 3rem 0;
+            background-color: var(--gray-100);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .plus {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            margin-left: 2px;
+            color: var(--primary);
+        }
+
+        .stat-number.percent::after {
+            content: "";
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-left: 0.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-text {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--text);
+            font-weight: 500;
+        }
+
+    /* Service Overview */
+    .service-overview {
+        padding: 4rem 0;
+    }
+
+    .overview-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .overview-image {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        position: relative;
+        order: 2;
+    }
+
+    .overview-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .overview-image:hover img {
+        transform: scale(1.03);
+    }
+
+    .overview-text {
+        order: 1;
+    }
+
+    .overview-text h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+    }
+
+    .overview-text p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+    }
+
+    .highlight-text {
+        color: var(--secondary);
+        font-weight: 600;
+        position: relative;
+        display: inline-block;
+    }
+
+    .highlight-text::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: rgba(140, 192, 83, 0.3);
+        z-index: -1;
+    }
+
+    /* Services Grid */
+    .services-grid-section {
+        padding: 4rem 0;
+        background-color: var(--gray-100);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .section-header p {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border-top: 4px solid var(--secondary);
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .service-card-img {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .service-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-card-img img {
+        transform: scale(1.1);
+    }
+
+    .service-card-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-card-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .service-card-text {
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+        font-size: 0.95rem;
+    }
+
+    .service-card-link {
+        color: var(--secondary);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--transition);
+        font-size: 0.95rem;
+    }
+
+    .service-card-link:hover {
+        color: var(--primary);
+        gap: 0.8rem;
+    }
+
+    /* Methodology Section */
+    .methodology-section {
+        padding: 4rem 0;
+        background: linear-gradient(to right, #f8f9fa 0%, white 100%);
+    }
+
+    .methodology-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .methodology-header h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .methodology-header p {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .methodology-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        counter-reset: methodology-step;
+    }
+
+    .methodology-step {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        position: relative;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+        text-align: center;
+        border-left: 4px solid var(--secondary);
+    }
+
+    .methodology-step:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .methodology-step::before {
+        counter-increment: methodology-step;
+        content: counter(methodology-step);
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: var(--secondary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .methodology-step-icon {
+        font-size: 2.2rem;
+        color: var(--secondary);
+        margin-bottom: 1.2rem;
+    }
+
+    .methodology-step h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    .methodology-step p {
+        color: var(--text);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* Safety Measures Section */
+    .measures-section {
+        padding: 4rem 0;
+        background-color: white;
+    }
+
+    .measures-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .measures-header h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .measures-header p {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .measures-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .measure-card {
+        background: var(--gray-100);
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+        border-bottom: 4px solid var(--secondary);
+    }
+
+    .measure-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+        background: white;
+    }
+
+    .measure-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+        margin-bottom: 1.2rem;
+    }
+
+    .measure-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .measure-card p {
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .measure-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+    }
+
+    .measure-features li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.8rem;
+        color: var(--text);
+        font-size: 0.9rem;
+    }
+
+    .measure-features li i {
+        color: var(--secondary);
+        font-size: 1.1rem;
+    }
+
+    /* Compliance Section */
+    .compliance-section {
+        padding: 4rem 0;
+        background: linear-gradient(to right, var(--primary-dark) 0%, var(--primary) 100%);
+        color: white;
+    }
+
+    .compliance-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .compliance-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #ffffff;
+    }
+
+    .compliance-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .compliance-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .compliance-list .icon {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.1rem;
+    }
+
+    .compliance-list .text {
+        flex-grow: 1;
+    }
+
+    .compliance-list h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #ffffff;
+    }
+
+    .compliance-list p {
+        opacity: 0.9;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .compliance-image {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        order: -1;
+    }
+
+    .compliance-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+        padding: 4rem 0;
+        background: linear-gradient(to bottom, #f8f9fa 0%, white 100%);
+    }
+
+    .benefits-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .benefits-image {
+        position: relative;
+        order: 2;
+    }
+
+    .benefits-image-main {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .benefits-image-main img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .benefits-image-badge {
+        position: absolute;
+        bottom: -15px;
+        right: -15px;
+        background: var(--secondary);
+        color: white;
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(140, 192, 83, 0.25);
+        font-weight: 700;
+        text-align: center;
+        width: 130px;
+    }
+
+    .benefits-image-badge .number {
+        font-size: 1.7rem;
+        line-height: 1;
+        display: block;
+    }
+
+    .benefits-image-badge .text {
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+    }
+
+    .benefits-content {
+        order: 1;
+    }
+
+    .benefits-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+    }
+
+    .benefits-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .benefits-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .benefits-list .icon {
+        background: rgba(140, 192, 83, 0.1);
+        color: var(--secondary);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.1rem;
+    }
+
+    .benefits-list .text {
+        flex-grow: 1;
+    }
+
+    .benefits-list h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.4rem;
+    }
+
+    .benefits-list p {
+        color: var(--text);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        padding: 4rem 1rem;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+        color: white;
+        text-align: center;
+    }
+
+    .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-content h2 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        color: #ffffff;
+    }
+
+    .cta-content p {
+        font-size: clamp(1rem, 2vw, 1.2rem);
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        padding: 0 1rem;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* Mejoras responsive adicionales */
+    @media (min-width: 576px) {
+        .service-hero {
+            padding: 7rem 0 5rem;
+        }
+        
+        .benefits-image-badge {
+            width: 140px;
+            padding: 1.2rem;
+        }
+        
+        .benefits-image-badge .number {
+            font-size: 1.8rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .service-hero {
+            padding: 8rem 0 5rem;
+        }
+        
+        .overview-content,
+        .compliance-container,
+        .benefits-container {
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .overview-image {
+            order: 2;
+        }
+        
+        .overview-text {
+            order: 1;
+        }
+        
+        .compliance-image {
+            order: 2;
+        }
+        
+        .benefits-image {
+            order: 2;
+        }
+        
+        .benefits-content {
+            order: 1;
+        }
+        
+        .stats-container {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        .benefits-image-badge {
+            bottom: -20px;
+            right: -20px;
+            width: 150px;
+            padding: 1.5rem;
+        }
+        
+        .benefits-image-badge .number {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 400px) {
+        .hero-cta,
+        .cta-buttons {
+            flex-direction: column;
+        }
+        
+        .btn-primary-custom,
+        .btn-outline-light-custom {
+            width: 100%;
+        }
+        
+        .benefits-image-badge {
+            position: relative;
+            bottom: 0;
+            right: 0;
+            margin: 1rem auto 0;
+            width: 120px;
+        }
+        
+        .compliance-list li,
+        .benefits-list li {
+            flex-direction: column;
+            text-align: center;
+            gap: 0.8rem;
+        }
+        
+        .compliance-list .icon,
+        .benefits-list .icon {
+            align-self: center;
+        }
+        
+        .methodology-step {
+            padding: 1.5rem 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Botón flotante para subir -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    <!-- Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div class="container">
+            <div class="hero-content">
+                
+                <h1 class="service-title">Implementación de Medidas de Seguridad</h1>
+                <p class="service-subtitle">Diseñamos e implementamos soluciones de seguridad efectivas para controlar riesgos, prevenir accidentes y proteger a tus colaboradores, cumpliendo con los más altos estándares normativos.</p>
+                
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn btn-primary-custom">Solicitar diagnóstico</a>
+                    <a href="#metodologia" class="btn btn-outline-light-custom">Ver metodología</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number percent" data-target="85">0</div>
+                    <div class="stat-text">Reducción de accidentes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-text">Proyectos ejecutados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="13">0</div><span class="plus">+</span>
+                    <div class="stat-text">Años de experiencia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number percent" data-target="100">0</div>
+                    <div class="stat-text">Cumplimiento normativo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Overview -->
+    <section class="service-overview">
+        <div class="container">
+            <div class="overview-content">
+                <div class="overview-image">
+                    <img src="assets/img/services/constructores-discutiendo-borradores.jpg" alt="Implementación de medidas de seguridad">
+                </div>
+                <div class="overview-text">
+                    <h2>Soluciones de seguridad integrales y efectivas</h2>
+                    <p>Nuestro servicio de <span class="highlight-text">Implementación de Medidas de Seguridad</span> está diseñado para transformar tus ambientes de trabajo en espacios seguros y productivos, mediante la aplicación de controles técnicos, administrativos y de protección personal.</p>
+                    <p>Desarrollamos e implementamos medidas de seguridad basadas en la jerarquía de controles, priorizando la eliminación y sustitución de peligros, seguido de controles de ingeniería, controles administrativos y finalmente equipos de protección personal.</p>
+                    <p>Contamos con <span class="highlight-text">ingenieros especializados</span> y técnicos certificados que garantizan que cada medida implementada sea efectiva, durable y cumpla con los estándares nacionales e internacionales de seguridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+<section class="services-grid-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Nuestras Soluciones en Seguridad y Cumplimiento</h2>
+            <p>Brindamos asesoría y acompañamiento especializado para garantizar que tu empresa cumpla con la normativa ITSE y de seguridad.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/arquitectos-trabaja-en-frente-del-sitio-de-construccion.jpg" alt="Asesoría en ITSE">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Asesoría en ITSE</h3>
+                    <p class="service-card-text">Te preparamos y acompañamos en el proceso de Inspecciones Técnicas de Seguridad en Edificaciones, reduciendo riesgos de sanciones.</p>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/cumplimiento normativo.jpg" alt="Cumplimiento normativo">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Cumplimiento Normativo</h3>
+                    <p class="service-card-text">Evaluamos tu organización y diseñamos planes de acción para asegurar el cumplimiento de la normativa vigente en seguridad.</p>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/retrato-de-los-ingenieros-durante-las-horas-de-trabajo-en-el-sitio-de-trabajo.jpg" alt="Capacitación en seguridad">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Capacitación en Seguridad</h3>
+                    <p class="service-card-text">Entrenamos a tu equipo en medidas preventivas, normativas de seguridad y protocolos de respuesta ante emergencias.</p>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/gestion de riesgo.jpg" alt="Gestión de riesgos">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Gestión de Riesgos</h3>
+                    <p class="service-card-text">Identificamos y controlamos riesgos en tu organización, implementando planes efectivos de seguridad ocupacional y edilicia.</p>
+                </div>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/plan de emergencia.jpg" alt="Planes de emergencia">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Planes de Emergencia</h3>
+                    <p class="service-card-text">Diseñamos e implementamos planes de evacuación, contingencia y respuesta rápida ante emergencias, cumpliendo normativa ITSE.</p>
+                </div>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-card-img">
+                    <img src="assets/img/services/mujer-que-trabaja-como-ingeniero (1).jpg" alt="Inspecciones de seguridad">
+                </div>
+                <div class="service-card-body">
+                    <h3 class="service-card-title">Inspecciones de Seguridad</h3>
+                    <p class="service-card-text">Realizamos inspecciones internas para garantizar que tu organización esté lista para auditorías y visitas de fiscalización.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Methodology Section -->
+    <section class="methodology-section" id="metodologia">
+        <div class="container">
+            <div class="methodology-header">
+                <h2>Nuestra Metodología de Implementación</h2>
+                <p>Proceso sistemático para garantizar la efectividad de las medidas de seguridad</p>
+            </div>
+            
+            <div class="methodology-steps">
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Evaluación de Riesgos</h3>
+                    <p>Identificación y análisis de peligros para priorizar la implementación de controles.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3>Diseño de Soluciones</h3>
+                    <p>Elaboración de planos, especificaciones técnicas y cronograma de implementación.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Implementación</h3>
+                    <p>Ejecución de obras, instalación de equipos y sistemas de seguridad.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="methodology-step-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Capacitación</h3>
+                    <p>Entrenamiento al personal en el uso y mantenimiento de las medidas implementadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Measures Section -->
+<section class="measures-section">
+    <div class="container">
+        <div class="measures-header">
+            <h2>Asesoría en Medidas de Seguridad</h2>
+            <p>Acompañamos a tu empresa en la aplicación de la jerarquía de controles, brindando consultoría, planes de acción y capacitación para reducir riesgos y garantizar el cumplimiento normativo en seguridad y salud en el trabajo.</p>
+        </div>
+        
+        <div class="measures-grid">
+            <!-- Eliminación -->
+            <div class="measure-card">
+                <div class="measure-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <h3>Eliminación</h3>
+                <p>Orientamos a las empresas en la identificación y eliminación de riesgos en su origen.</p>
+                <ul class="measure-features">
+                    <li><i class="fas fa-check"></i> Evaluación de procesos y actividades</li>
+                    <li><i class="fas fa-check"></i> Propuestas de sustitución de materiales o equipos peligrosos</li>
+                    <li><i class="fas fa-check"></i> Recomendaciones para rediseño de tareas inseguras</li>
+                </ul>
+            </div>
+            
+            <!-- Ingeniería -->
+            <div class="measure-card">
+                <div class="measure-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Controles de Ingeniería</h3>
+                <p>Brindamos asesoría técnica para que las empresas adopten soluciones de seguridad efectivas.</p>
+                <ul class="measure-features">
+                    <li><i class="fas fa-check"></i> Recomendaciones sobre resguardos y dispositivos de seguridad</li>
+                    <li><i class="fas fa-check"></i> Análisis de riesgos para definir medidas de control técnico</li>
+                    <li><i class="fas fa-check"></i> Planes de mejora en instalaciones y procesos</li>
+                </ul>
+            </div>
+            
+            <!-- Administrativos -->
+            <div class="measure-card">
+                <div class="measure-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Controles Administrativos</h3>
+                <p>Diseñamos e implementamos estrategias de gestión para controlar riesgos.</p>
+                <ul class="measure-features">
+                    <li><i class="fas fa-check"></i> Elaboración de procedimientos de trabajo seguro</li>
+                    <li><i class="fas fa-check"></i> Programas de capacitación y sensibilización</li>
+                    <li><i class="fas fa-check"></i> Señalización y campañas de prevención</li>
+                    <li><i class="fas fa-check"></i> Auditorías e inspecciones periódicas</li>
+                </ul>
+            </div>
+            
+            <!-- EPP -->
+            <div class="measure-card">
+                <div class="measure-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <h3>Equipos de Protección Personal (EPP)</h3>
+                <p>Apoyamos en la correcta gestión y uso de los equipos de protección.</p>
+                <ul class="measure-features">
+                    <li><i class="fas fa-check"></i> Asesoría en la selección de EPP adecuados</li>
+                    <li><i class="fas fa-check"></i> Planes de entrega y control documentado</li>
+                    <li><i class="fas fa-check"></i> Capacitación en uso y mantenimiento</li>
+                    <li><i class="fas fa-check"></i> Programas de supervisión y cumplimiento</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Compliance Section -->
+    <section class="compliance-section">
+        <div class="container">
+            <div class="compliance-container">
+                <div class="compliance-content">
+                    <h2>Cumplimiento Normativo</h2>
+                    <p>Nuestras implementaciones garantizan el cumplimiento de toda la normativa peruana e internacional:</p>
+                    
+                    <ul class="compliance-list">
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Ley 29783 - Ley de SST</h4>
+                                <p>Cumplimiento de obligaciones de implementar controles de peligros.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Normas Técnicas Peruanas</h4>
+                                <p>Aplicación de NTP para protección de máquinas, electricidad, etc.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Estándares Internacionales</h4>
+                                <p>Implementación según OSHA, ANSI, ISO y otras normas reconocidas.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Reglamentos Sectoriales</h4>
+                                <p>Cumplimiento de normativas específicas de minería, construcción, industria.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="compliance-image">
+                    <img src="assets/img/services/vista-recortada-del-documento-de-lectura-de-mujeres-empresarias.jpg" alt="Cumplimiento normativo en medidas de seguridad">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-container">
+                <div class="benefits-image">
+                    <div class="benefits-image-main">
+                        <img src="assets/img/services/colegas-con-equipo-de-seguridad-mostrando-signo-ok.jpg" alt="Beneficios de implementar medidas de seguridad">
+                    </div>
+                    <div class="benefits-image-badge">
+                        <span class="number">70%</span>
+                        <span class="text">Menos incidentes</span>
+                    </div>
+                </div>
+                <div class="benefits-content">
+                    <h2>Beneficios de Implementar Medidas de Seguridad</h2>
+                    <ul class="benefits-list">
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Protección de colaboradores</h4>
+                                <p>Reducción significativa de accidentes y enfermedades ocupacionales.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Cumplimiento legal</h4>
+                                <p>Evita sanciones, multas y clausuras por incumplimiento normativo.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Mayor productividad</h4>
+                                <p>Ambientes seguros mejoran la eficiencia y reducen tiempos muertos.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Reducción de costos</h4>
+                                <p>Disminuye gastos por indemnizaciones, primas de seguros y reparaciones.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="text">
+                                <h4>Ventaja competitiva</h4>
+                                <p>Mejora la imagen corporativa y atrae mejor talento al ser empresa segura.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contacto">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para transformar la seguridad en tu organización?</h2>
+                <p>Contáctanos hoy mismo y descubre cómo podemos ayudarte a implementar medidas de seguridad efectivas que protejan a tu equipo, cumplan con la normativa y generen un retorno de inversión tangible.</p>
+                
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-primary-custom">Solicitar asesoría</a>
+                    <a href="tel:+51941722496" class="btn btn-outline-light-custom">Llamar ahora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+         <script src="whatsapp-chat.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Botón para subir
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Mostrar/ocultar botón al hacer scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Función para subir al principio
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Load Navbar
+            fetch('navbar.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar navbar.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('navbar-placeholder').innerHTML = html;
+
+                    // Initialize Bootstrap tooltips for navbar
+                    const tooltipTriggerList = document.querySelectorAll('.navbar [data-bs-toggle="tooltip"]');
+                    tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus', container: 'body' }));
+
+                    // Handle navbar scroll effect
+                    const nav = document.querySelector('.navbar#mainNav');
+                    const handleScroll = () => {
+                        if (window.scrollY > 50) {
+                            nav.classList.add('scrolled');
+                        } else {
+                            nav.classList.remove('scrolled');
+                        }
+                    };
+
+                    // Throttle scroll event for performance
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return (...args) => {
+                            if (!inThrottle) {
+                                func(...args);
+                                inThrottle = true;
+                                setTimeout(() => inThrottle = false, limit);
+                            }
+                        };
+                    };
+
+                    // Set active nav link based on current page
+                    const navLinks = document.querySelectorAll('.navbar .nav-link-custom');
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.php';
+                    navLinks.forEach(link => {
+                        const href = link.getAttribute('href').split('/').pop();
+                        if (href === currentPath || (currentPath === '' && href === 'index.php')) {
+                            link.classList.add('active');
+                        }
+
+                        link.addEventListener('click', (e) => {
+                            if (link.getAttribute('href').startsWith('#')) return;
+                            e.preventDefault();
+                            window.location.href = link.getAttribute('href');
+                        });
+
+                        link.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                if (link.getAttribute('href').startsWith('#')) return;
+                                e.preventDefault();
+                                window.location.href = link.getAttribute('href');
+                            }
+                        });
+                    });
+
+                    window.addEventListener('scroll', throttle(handleScroll, 100));
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('navbar-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar la barra de navegación.</div>';
+                });
+                
+            // Load Footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) throw new Error('Error al cargar footer.html');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('footer-placeholder').innerHTML = html;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('footer-placeholder').innerHTML = '<div class="alert alert-danger text-center m-3" role="alert">Error al cargar el pie de página.</div>';
+                });
+
+            // Counter animation
+            const animateValue = (el, start, end, duration, suffix = '') => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    el.textContent = Math.floor(progress * (end - start) + start) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+
+            const counters = document.querySelectorAll('.stat-number');
+            const statsSection = document.querySelector('.stats-section');
+            let hasAnimated = false;
+
+            if (statsSection && counters.length > 0 && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !hasAnimated) {
+                            counters.forEach(counter => {
+                                const target = parseInt(counter.dataset.target);
+                                const suffix = counter.classList.contains('percent') ? '%' : '';
+                                animateValue(counter, 0, target, 2000, suffix);
+                            });
+                            hasAnimated = true;
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(statsSection);
+            } else {
+                counters.forEach(counter => {
+                    const target = parseInt(counter.dataset.target);
+                    const suffix = counter.classList.contains('percent') ? '%' : '';
+                    animateValue(counter, 0, target, 2000, suffix);
+                });
+            }
+
+            // GSAP Animations
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.utils.toArray('.service-card, .methodology-step').forEach((el, i) => {
+                    gsap.from(el, {
+                        opacity: 0,
+                        y: 30,
+                        duration: 0.8,
+                        delay: i * 0.15,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none'
+                        }
+                    });
+                });
+
+                gsap.from('.overview-content, .compliance-container', {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: '.overview-content, .compliance-container',
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            }
+
+            // Modal content loading
+            const contactModal = document.getElementById('contactModal');
+            if (contactModal) {
+                contactModal.addEventListener('show.bs.modal', () => {
+                    fetch('contacto.php')
+                        .then(response => {
+                            if (!response.ok) throw new Error(`Error al cargar el formulario: ${response.statusText}`);
+                            return response.text();
+                        })
+                        .then(html => {
+                            const modalContent = document.getElementById('contactModalContent');
+                            modalContent.innerHTML = html;
+
+                            const sourcePageInput = document.getElementById('source_page');
+                            if (sourcePageInput) {
+                                sourcePageInput.value = window.location.pathname.split('/').pop() || 'index.php';
+                            }
+                        })
+                        .catch(err => {
+                            console.error('Error al cargar el formulario:', err);
+                            document.getElementById('contactModalContent').innerHTML =
+                                '<div class="modal-body text-center text-danger">Error al cargar el formulario de contacto: ' + err.message + '</div>';
+                        });
+                });
+
+                contactModal.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('contactModalContent').innerHTML = '';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
